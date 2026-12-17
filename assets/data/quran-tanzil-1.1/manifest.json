@@ -1,0 +1,41 @@
+{
+  "source_name": "Tanzil Project — Quran Text (Uthmani) + Translations",
+  "source_url": "https://tanzil.net/",
+  "dataset_version": "tanzil-uthmani-1.1-translations-1",
+  "language": "ar+en+ur",
+  "edition": "Uthmani (Tanzil v1.1); Saheeh International (en.sahih); Fateh Muhammad Jalandhry (ur.jalandhry)",
+  "license": "Tanzil Text CC-BY 3.0 (Arabic, verbatim); Tanzil Translations Terms — non-commercial use only (translations)",
+  "license_terms_summary": "Arabic: Tanzil Quran Text, Creative Commons Attribution 3.0. Permission to copy/distribute verbatim copies; changing the text is not allowed. Usable in any application provided the source is clearly indicated, a link to tanzil.net is made, and the copyright notice in LICENSE_NOTICE.txt is included. Translations (Tanzil Translations Terms of Use): provided for non-commercial purposes only; other use requires permission from the translator/publisher. Credit the translator by name. This application is free, with no ads or purchases (non-commercial).",
+  "license_reference_url": "https://tanzil.net/docs/Text_License",
+  "license_redistribution_ok": true,
+  "attribution_requirements": "Arabic text: Tanzil Project (tanzil.net), CC-BY 3.0 — see LICENSE_NOTICE.txt. English translation: Saheeh International. Urdu translation: Fateh Muhammad Jalandhry. Translation data via AlQuran Cloud API (api.alquran.cloud).",
+  "import_date": "2026-12-15",
+  "source_checksum_sha256": "7f5382dcf55809ef4d8124ed554f3d30429f4476b9118840a418444bf9d6bc9b",
+  "verification_status": "verified",
+  "scope": "full_quran",
+  "record_counts": {
+    "surahs": 114,
+    "ayahs": 6236,
+    "translations": 12472
+  },
+  "numbering_scheme": "Tanzil Uthmani v1.1 ayah numbering (6236 ayahs; bismillah recorded per-surah, surahs 1 and 9 have none)",
+  "restrictions": [
+    "Arabic text verbatim only — do not modify",
+    "Translations for non-commercial use only (Tanzil Translations Terms)",
+    "Credit translators; include LICENSE_NOTICE.txt attribution"
+  ],
+  "raw_input_sha256": {
+    "quran-uthmani.xml": "203f0f1bf3158b1e5be4ab9f8f6870e570aab6d9a626fe6192a70b75d4afe0fd",
+    "quran-data.xml": "8867c1d88191472adec9db694b3cd9f135b1a2ef580574d32cf888dcb22c5c7a",
+    "en.sahih.json": "496ff9f8f5cafa6619c6605e0f3d7a30138cabad9a71976c3f8308c082a96454",
+    "ur.jalandhry.json": "0fb319f2f22931b9aa773221710d0c6e03ca078b24e6822591987a33147a67f7",
+    "quran-uthmani-api.json": "0df03e1d6da4fc8138208fec1688f2b416f0dd4ebbd514179f3e5e0fbaf4195f"
+  },
+  "cross_check_api_uthmani_residual_ayahs": [
+    "2:181",
+    "8:6",
+    "12:39",
+    "12:41",
+    "13:37"
+  ]
+}

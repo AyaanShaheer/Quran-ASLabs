@@ -1,0 +1,33 @@
+# Secrets / signing — NEVER commit (see AGENTS.md rule 5, docs/DISTRIBUTION.md)
+*.jks
+*.keystore
+key.properties
+**/*.p12
+**/*.mobileprovision
+*.cer
+*.pem
+.env
+.env.*
+
+# Flutter/Dart (extended by `flutter create` in Milestone 1 — keep both)
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+.pub-cache/
+.pub/
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Downloaded raw datasets (regenerate with tool/build_quran_dataset.dart)
+tool/raw/
+
+# Local QA screenshots/logs from device testing (Milestone 6)
+qa/
+*.bat

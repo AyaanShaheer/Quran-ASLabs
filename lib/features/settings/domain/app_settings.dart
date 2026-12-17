@@ -1,0 +1,161 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../../app/configuration/app_config.dart';
+
+/// Immutable user settings. Persisted locally only (see SettingsRepository);
+/// never transmitted anywhere.
+@immutable
+class AppSettings {
+  const AppSettings({
+    required this.themeMode,
+    required this.localeCode,
+    required this.arabicFontSize,
+    required this.translationFontSize,
+    required this.dailyGoalAyahs,
+    this.selectedTranslationCode = 'en',
+    this.selectedReciterId = 'ar.alafasy',
+    this.arabicOnlyReading = false,
+    this.isWarmTheme = false,
+  });
+
+  const AppSettings.defaults()
+    : themeMode = ThemeMode.system,
+      localeCode = 'en',
+      arabicFontSize = AppConfig.defaultArabicFontSize,
+      translationFontSize = AppConfig.defaultTranslationFontSize,
+      dailyGoalAyahs = AppConfig.defaultDailyGoalAyahs,
+      selectedTranslationCode = 'en',
+      selectedReciterId = 'ar.alafasy',
+      arabicOnlyReading = false,
+      isWarmTheme = false;
+
+  final ThemeMode themeMode;
+  final String localeCode;
+  final double arabicFontSize;
+  final double translationFontSize;
+  final int dailyGoalAyahs;
+
+  /// 'en' | 'ur' — which translation the reader shows.
+  final String selectedTranslationCode;
+
+  /// Islamic Network CDN edition identifier (see ReciterCatalog).
+  final String selectedReciterId;
+
+  /// Reader shows Arabic only (no translation block).
+  final bool arabicOnlyReading;
+
+  /// Warm parchment reading theme (overrides light/dark when on).
+  final bool isWarmTheme;
+
+  Locale get locale => Locale(localeCode);
+
+  AppSettings copyWith({
+    ThemeMode? themeMode,
+    String? localeCode,
+    double? arabicFontSize,
+    double? translationFontSize,
+    int? dailyGoalAyahs,
+    String? selectedTranslationCode,
+    String? selectedReciterId,
+    bool? arabicOnlyReading,
+    bool? isWarmTheme,
+  }) {
+    return AppSettings(
+      themeMode: themeMode ?? this.themeMode,
+      localeCode: localeCode ?? this.localeCode,
+      arabicFontSize: arabicFontSize ?? this.arabicFontSize,
+      translationFontSize: translationFontSize ?? this.translationFontSize,
+      dailyGoalAyahs: dailyGoalAyahs ?? this.dailyGoalAyahs,
+      selectedTranslationCode:
+          selectedTranslationCode ?? this.selectedTranslationCode,
+      selectedReciterId: selectedReciterId ?? this.selectedReciterId,
+      arabicOnlyReading: arabicOnlyReading ?? this.arabicOnlyReading,
+      isWarmTheme: isWarmTheme ?? this.isWarmTheme,
+    );
+  }
+
+  Map<String, Object> toJson() {
+    return {
+      'themeMode': themeMode.name,
+      'localeCode': localeCode,
+      'arabicFontSize': arabicFontSize,
+      'translationFontSize': translationFontSize,
+      'dailyGoalAyahs': dailyGoalAyahs,
+      'selectedTranslationCode': selectedTranslationCode,
+      'selectedReciterId': selectedReciterId,
+      'arabicOnlyReading': arabicOnlyReading,
+      'isWarmTheme': isWarmTheme,
+    };
+  }
+
+  /// Defensive parse: unknown/missing values fall back to defaults.
+  factory AppSettings.fromJson(Map<String, Object?> json) {
+    const defaults = AppSettings.defaults();
+    final themeName = json['themeMode'];
+    final themeMode = ThemeMode.values.firstWhere(
+      (m) => m.name == themeName,
+      orElse: () => defaults.themeMode,
+    );
+    final localeCode = json['localeCode'];
+    return AppSettings(
+      themeMode: themeMode,
+      localeCode: (localeCode == 'ur' || localeCode == 'en')
+          ? localeCode! as String
+          : defaults.localeCode,
+      arabicFontSize: _asDouble(
+        json['arabicFontSize'],
+        defaults.arabicFontSize,
+      ).clamp(18, 56),
+      translationFontSize: _asDouble(
+        json['translationFontSize'],
+        defaults.translationFontSize,
+      ).clamp(12, 28),
+      dailyGoalAyahs: _asInt(
+        json['dailyGoalAyahs'],
+        defaults.dailyGoalAyahs,
+      ).clamp(0, 500),
+      selectedTranslationCode: json['selectedTranslationCode'] == 'ur'
+          ? 'ur'
+          : 'en',
+      selectedReciterId:
+          (json['selectedReciterId'] is String &&
+              (json['selectedReciterId'] as String).isNotEmpty)
+          ? json['selectedReciterId']! as String
+          : defaults.selectedReciterId,
+      arabicOnlyReading: json['arabicOnlyReading'] == true,
+      isWarmTheme: json['isWarmTheme'] == true,
+    );
+  }
+
+  static double _asDouble(Object? value, double fallback) =>
+      value is num ? value.toDouble() : fallback;
+
+  static int _asInt(Object? value, int fallback) =>
+      value is num ? value.toInt() : fallback;
+
+  @override
+  bool operator ==(Object other) =>
+      other is AppSettings &&
+      other.themeMode == themeMode &&
+      other.localeCode == localeCode &&
+      other.arabicFontSize == arabicFontSize &&
+      other.translationFontSize == translationFontSize &&
+      other.dailyGoalAyahs == dailyGoalAyahs &&
+      other.selectedTranslationCode == selectedTranslationCode &&
+      other.selectedReciterId == selectedReciterId &&
+      other.arabicOnlyReading == arabicOnlyReading &&
+      other.isWarmTheme == isWarmTheme;
+
+  @override
+  int get hashCode => Object.hash(
+    themeMode,
+    localeCode,
+    arabicFontSize,
+    translationFontSize,
+    dailyGoalAyahs,
+    selectedTranslationCode,
+    selectedReciterId,
+    arabicOnlyReading,
+    isWarmTheme,
+  );
+}

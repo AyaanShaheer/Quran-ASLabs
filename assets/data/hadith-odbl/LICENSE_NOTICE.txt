@@ -1,0 +1,25 @@
+Hadith Arabic texts (Sahih al-Bukhari, Sahih Muslim) in this dataset:
+
+Source: Open-Hadith-Data project
+  https://github.com/mhashim6/Open-Hadith-Data
+  by mhashim6 and contributors
+Originally from: hadith-islamware
+  https://github.com/ceefour/hadith-islamware
+
+Database: Open Database License (ODbL) 1.0
+  http://opendatacommons.org/licenses/odbl/1.0/
+Contents: Database Contents License (DbCL) 1.0
+  http://opendatacommons.org/licenses/dbcl/1.0/
+
+© Open-Hadith-Data contributors.
+
+This bundled dataset is a derivative database and is offered under
+ODbL 1.0. Changes from the source files: the elaboration (tafseel)
+column is excluded; U+200F highlight markers and their double spaces
+were removed (words and diacritics unchanged); the texts were
+restructured as JSON in the source's own sequential numbering
+(Sahih al-Bukhari 1..7008, Sahih Muslim 1..5362 at build time) —
+this numbering is not the Abd al-Baqi / Sunnah.com numbering.
+
+No translations and no gradings are included in this dataset: no
+redistributable translation or grading source has been verified.

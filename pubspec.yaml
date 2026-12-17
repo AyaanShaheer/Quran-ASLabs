@@ -1,0 +1,47 @@
+name: quran_sunnah_companion
+description: "Quran & Sunnah Companion — a free, offline-first Quran and Hadith reading app."
+publish_to: 'none'
+
+# Keep in sync with AppConfig.appVersion (lib/app/configuration/app_config.dart).
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.3
+
+dependencies:
+  crypto: ^3.0.8
+  cupertino_ui: ^1.1.8
+  drift: ^2.36.0
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  flutter_riverpod: ^3.5.0
+  go_router: ^18.2.1
+  http: ^1.7.0
+  just_audio: ^0.10.6
+  material_ui: ^1.14.0
+  path_provider: ^2.1.6
+  share_plus: ^13.3.1
+  shared_preferences: ^2.5.6
+  sqlite3: ^3.9.3
+  url_launcher: ^6.3.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  drift_dev: ^2.36.0
+  build_runner: ^2.17.1
+  xml: ^7.2.0
+  csv: ^8.1.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/data/quran-tanzil-1.1/manifest.json
+    - assets/data/quran-tanzil-1.1/quran.json
+    - assets/data/quran-tanzil-1.1/LICENSE_NOTICE.txt
+    - assets/data/hadith-odbl/manifest.json
+    - assets/data/hadith-odbl/hadith.json
+    - assets/data/hadith-odbl/LICENSE_NOTICE.txt
