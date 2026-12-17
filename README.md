@@ -4,11 +4,26 @@ A free, offline-first, privacy-respecting Flutter application for reading the
 Quran (Arabic + licensed translations), exploring authentic Hadith collections,
 searching, bookmarking, and tracking explicit reading progress.
 
-> **Status: Milestone 6 — QA complete.** Verified end-to-end on an Android
-> emulator (Pixel 3a/API 34): fresh-install seeding, reading, real audio
-> streaming, bookmarks, Hadith, Urdu RTL, airplane-mode offline use —
-> 61/61 tests pass. Seven defects found in QA were fixed (see
-> `docs/QA_M6_REPORT.md`). Next: Milestone 7 release engineering.
+> **Status: Prototype stoppoint published (Milestones 0–7 complete).**
+> Verified end-to-end on an Android emulator; 61/61 tests pass. Release
+> signing is wired for an owner-held keystore — current downloadable APK
+> is a debug-signed prototype build (see signing note below).
+
+## Download the Android APK (prototype)
+
+**Direct install link:**
+https://github.com/AyaanShaheer/Quran-ASLabs/releases/download/v1.0.0-prototype.1/Quran-Sunnah-Companion-v1.0.0-prototype.apk
+
+Open that link on your Android phone, download the file, then tap it and
+choose **Install** (allow installs from your browser if prompted). All
+releases: https://github.com/AyaanShaheer/Quran-ASLabs/releases
+
+- SHA-256 (prototype APK): `c4374b3a1882f33088368f22b30388906e70ae816352adfdb1c5443986ee1318`
+- ⚠️ This prototype is signed with a debug certificate for testing. A
+  future properly-signed release will require uninstalling it first
+  (different signature). Details: `docs/releases/1.0.0.md`.
+- First launch shows “Preparing your library…” while the bundled Quran
+  and Hadith datasets are imported on-device — please wait for it.
 
 ## Non-negotiable principles
 
