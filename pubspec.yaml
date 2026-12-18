@@ -3,7 +3,7 @@ description: "Quran & Sunnah Companion — a free, offline-first Quran and Hadit
 publish_to: 'none'
 
 # Keep in sync with AppConfig.appVersion (lib/app/configuration/app_config.dart).
-version: 1.0.0+2
+version: 1.0.0+3
 
 environment:
   sdk: ^3.14.3

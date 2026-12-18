@@ -16,6 +16,7 @@ abstract final class AppTheme {
         ).copyWith(
           primary: AppColorTokens.emerald,
           onPrimary: Colors.white,
+          tertiary: AppColorTokens.teal,
           secondary: AppColorTokens.gold,
           onSecondary: AppColorTokens.ink,
           surface: AppColorTokens.creamSurface,
@@ -36,6 +37,7 @@ abstract final class AppTheme {
         ).copyWith(
           primary: AppColorTokens.emerald,
           onPrimary: Colors.white,
+          tertiary: AppColorTokens.teal,
           secondary: AppColorTokens.gold,
           onSecondary: AppColorTokens.ink,
           surface: const Color(0xFFFBF3DC),
@@ -46,7 +48,7 @@ abstract final class AppTheme {
     return _build(
       scheme,
       Brightness.light,
-    ).copyWith(scaffoldBackgroundColor: warmBackground);
+    ).copyWith(scaffoldBackgroundColor: Colors.transparent);
   }
 
   static ThemeData dark() {
@@ -57,6 +59,7 @@ abstract final class AppTheme {
         ).copyWith(
           primary: AppColorTokens.emeraldOnDark,
           onPrimary: AppColorTokens.charcoal,
+          tertiary: AppColorTokens.tealOnDark,
           secondary: AppColorTokens.gold,
           onSecondary: AppColorTokens.charcoal,
           surface: AppColorTokens.darkSurface,
@@ -72,9 +75,9 @@ abstract final class AppTheme {
       useMaterial3: true,
       brightness: brightness,
       colorScheme: scheme,
-      scaffoldBackgroundColor: brightness == Brightness.light
-          ? AppColorTokens.parchment
-          : AppColorTokens.charcoal,
+      // Transparent: the animated backdrop (MaterialApp builder) paints
+      // the base colour from surfaceContainerHighest + drifting fields.
+      scaffoldBackgroundColor: Colors.transparent,
       appBarTheme: AppBarTheme(
         backgroundColor: Colors.transparent,
         foregroundColor: scheme.onSurface,
@@ -89,7 +92,7 @@ abstract final class AppTheme {
         ),
       ),
       navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: scheme.surface,
+        backgroundColor: scheme.surface.withValues(alpha: 0.94),
         indicatorColor: scheme.primary.withValues(
           alpha: brightness == Brightness.light ? 0.14 : 0.28,
         ),

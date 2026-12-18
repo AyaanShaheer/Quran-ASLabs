@@ -21,15 +21,22 @@ void main() {
     expect(light.useMaterial3, isTrue);
     expect(dark.useMaterial3, isTrue);
     expect(light.colorScheme.primary, AppColorTokens.emerald);
-    expect(light.scaffoldBackgroundColor, AppColorTokens.parchment);
-    expect(dark.scaffoldBackgroundColor, AppColorTokens.charcoal);
+    // Transparent scaffold: the animated backdrop paints the base colour
+    // (carried by surfaceContainerHighest) behind every screen.
+    expect(light.scaffoldBackgroundColor, Colors.transparent);
+    expect(dark.scaffoldBackgroundColor, Colors.transparent);
+    expect(light.colorScheme.surfaceContainerHighest, AppColorTokens.parchment);
+    expect(dark.colorScheme.surfaceContainerHighest, AppColorTokens.charcoal);
+    expect(light.colorScheme.tertiary, AppColorTokens.teal);
+    expect(dark.colorScheme.tertiary, AppColorTokens.tealOnDark);
     expect(dark.colorScheme.onSurface, AppColorTokens.warmOffWhite);
   });
 
   test('warm theme builds with parchment-like scaffold', () {
     final warm = AppTheme.warm();
     expect(warm.useMaterial3, isTrue);
-    expect(warm.scaffoldBackgroundColor, const Color(0xFFEEE2C2));
+    expect(warm.scaffoldBackgroundColor, Colors.transparent);
+    expect(warm.colorScheme.surfaceContainerHighest, const Color(0xFFEEE2C2));
     expect(warm.colorScheme.primary, AppColorTokens.emerald);
   });
 

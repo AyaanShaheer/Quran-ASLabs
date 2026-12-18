@@ -23,6 +23,28 @@ encoding between editions; Tanzil XML is the shipped source, verbatim).
 | L-11 | Icons/patterns/illustrations | *TBD / original only* | *to be recorded* | ❓ | ❓ | ❓ | ⛔ UNVERIFIED |
 | L-09 | Quran Foundation API content (api.quran.com) | Quran Foundation | Developer Terms/FAQ: redistributing raw API data or bundling it as a dataset/prepackaged database is **not permitted** | ❌ no (bundling) | ❌ | — | ⛔ REJECTED for offline bundling 2026-12-15 (live-API display would be a different product decision; this app is offline-first) |
 
+## L-07 rejection log — 2026-12-18 sweep (complete-collection translations)
+
+Requested by product owner: English translation for every Bukhari/Muslim
+narration. Sweep result: no source meeting the verification bar exists today.
+
+- Open-Hadith-Data (L-05/L-06 source): Arabic CSVs only — no English files.
+- abusufyana/hadith-dataset (Tohed-sourced, 39 collections): its own
+  DATA-LICENSE.md states no explicit open-data licence has been confirmed
+  with Tohed and to ask before uncovered uses → permission unclear → reject
+  (AGENTS.md rule 3). Owner may request written permission from Tohed.
+- SakinaDevGroup "Muhsin Khan" Bukhari JSON / fawazahmed0 hadith-api:
+  Darussalam/Siddiqi translations scraped from Sunnah.com; no licence from
+  the rights holders (Sunnah.com terms prohibit mass reproduction) → reject.
+- Siddiqui Sahih Muslim translation (1972): published-translation copyright
+  (95 years in the US) → not public domain → reject.
+- IslamHouse-API repo: API gateway over IslamHouse/QuranEnc/HadeethEnc —
+  no standalone complete-collection dataset or bundling licence.
+
+Paths to unblock: written permission from a rights holder (Sunnah.com /
+Darussalam / Tohed / Sh. Muhammad Ashraf), or owner supplies a licensed
+dataset file with provenance — then import per-feature with mapping checks.
+
 ## How a row becomes VERIFIED
 
 1. Link + date of the official licence/terms page recorded.

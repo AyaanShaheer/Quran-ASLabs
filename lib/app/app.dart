@@ -9,6 +9,7 @@ import '../features/settings/presentation/settings_providers.dart';
 import 'configuration/app_config.dart';
 import 'localization/app_localizations.dart';
 import 'router/app_router.dart';
+import '../core/widgets/animated_background.dart';
 import 'theme/app_theme.dart';
 
 /// Root app widget. Theme mode and UI locale come from persisted settings;
@@ -36,6 +37,17 @@ class QuranSunnahApp extends ConsumerWidget {
         GlobalCupertinoLocalizations.delegate,
       ],
       routerConfig: router,
+      builder: (context, child) => Stack(
+        fit: StackFit.expand,
+        children: [
+          Positioned.fill(
+            child: AnimatedBackground(
+              baseColor: Theme.of(context).colorScheme.surfaceContainerHighest,
+            ),
+          ),
+          ?child,
+        ],
+      ),
     );
   }
 }

@@ -30,6 +30,12 @@ abstract final class AppColorTokens {
 
   /// Emerald tint legible on charcoal for dark-theme primary elements.
   static const Color emeraldOnDark = Color(0xFF9CC9B6);
+
+  /// Teal accent (tertiary): animated-background field and highlights.
+  static const Color teal = Color(0xFF1E7A6B);
+
+  /// Teal tint legible on charcoal (dark-theme tertiary).
+  static const Color tealOnDark = Color(0xFF8FD0C0);
 }
 
 abstract final class AppSpacing {
