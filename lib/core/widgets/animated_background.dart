@@ -96,7 +96,7 @@ class _StarfieldPainter extends CustomPainter {
   final bool isDark;
 
   static const _starCount = 90;
-  static const _meteorCount = 7;
+  static const _meteorCount = 5;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -158,11 +158,11 @@ class _StarfieldPainter extends CustomPainter {
       final fade = math.min(fadeIn, fadeOut);
       if (fade <= 0) continue;
       final x0 = w * (0.35 + 0.6 * _hash(m, 12));
-      final dx = -w * (0.30 + 0.15 * _hash(m, 13));
+      final dx = -w * (0.45 + 0.20 * _hash(m, 13));
       final head = Offset(x0 + dx * p, -30 + (h + 60) * p);
       final dirLen = math.sqrt(dx * dx + (h + 60) * (h + 60));
       final dir = Offset(dx / dirLen, (h + 60) / dirLen);
-      final trailLen = 70 + 70 * _hash(m, 14);
+      final trailLen = 55 + 55 * _hash(m, 14);
       final tail = head - dir * trailLen;
       final trailShader = ui.Gradient.linear(tail, head, [
         secondary.withValues(alpha: 0),
@@ -173,7 +173,7 @@ class _StarfieldPainter extends CustomPainter {
         head,
         Paint()
           ..shader = trailShader
-          ..strokeWidth = 2.4
+          ..strokeWidth = 2.0
           ..strokeCap = StrokeCap.round,
       );
       canvas.drawCircle(
