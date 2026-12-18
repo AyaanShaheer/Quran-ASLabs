@@ -169,8 +169,6 @@ class _SearchPageState extends ConsumerState<SearchPage> {
                   ? () => context.push(
                       '/quran/surah/${hit.surahNumber}?ayah=${hit.ayahNumber}',
                     )
-                  : hit.kind == 'hadith' && hit.narrationId != null
-                  ? () => context.push('/hadith/narration/${hit.narrationId}')
                   : hit.kind == 'selected' && hit.hadeethEncId != null
                   ? () => context.push('/hadith/selected/${hit.hadeethEncId}')
                   : null,

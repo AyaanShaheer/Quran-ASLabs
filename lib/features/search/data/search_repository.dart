@@ -68,20 +68,12 @@ class SearchRepository {
                  COALESCE(e.matn_ur, '') || char(10) || e.title_ar
         FROM hadeeth_enc_entries e
         ''');
-      await _db.customStatement('''
-        INSERT INTO $_ftsTable(kind, reference, body)
-        SELECT 'hadith',
-               n.reference_number,
-               COALESCE(n.arabic_text, '') || char(10) ||
-                 COALESCE(t.translation_text, '')
-        FROM hadith_narrations n
-        LEFT JOIN hadith_translations t ON t.narration_id = n.id
-        ''');
     });
     return true;
   }
 
-  /// Searches ayahs and/or hadith. [kind] filters to 'ayah' | 'hadith';
+  /// Searches ayahs and selected narrations. [kind] filters to 'ayah' |
+  /// 'selected';
   /// [languageCode] restricts translation matches (Arabic still matches).
   Future<List<SearchHit>> search(
     String query, {
@@ -195,40 +187,6 @@ class SearchRepository {
       }
     }
 
-    if (kind == null || kind == 'hadith') {
-      final rows = await _db
-          .customSelect(
-            '''
-        SELECT n.id AS narration_id, n.reference_number, n.arabic_text,
-               t.translation_text, t.language_code
-        FROM hadith_narrations n
-        LEFT JOIN hadith_translations t ON t.narration_id = n.id
-        WHERE (n.arabic_text LIKE ? OR t.translation_text LIKE ?)
-          AND (? IS NULL OR t.language_code IS NULL OR t.language_code = ?)
-        LIMIT ?
-        ''',
-            variables: [
-              Variable.withString(like),
-              Variable.withString(like),
-              langFilter,
-              langFilter,
-              Variable.withInt(limit),
-            ],
-          )
-          .get();
-      for (final row in rows) {
-        hits.add(
-          SearchHit(
-            kind: 'hadith',
-            reference: row.read<String>('reference_number'),
-            arabicText: row.readNullable<String>('arabic_text'),
-            translationText: row.readNullable<String>('translation_text'),
-            languageCode: row.readNullable<String>('language_code'),
-            narrationId: row.read<int>('narration_id'),
-          ),
-        );
-      }
-    }
     return hits;
   }
 
@@ -293,29 +251,7 @@ class SearchRepository {
         ayahId: row.read<int>('ayah_id'),
       );
     }
-    final rows = await _db
-        .customSelect(
-          '''
-      SELECT n.id AS narration_id, n.reference_number, n.arabic_text,
-             t.translation_text, t.language_code
-      FROM hadith_narrations n
-      LEFT JOIN hadith_translations t ON t.narration_id = n.id
-      WHERE n.reference_number = ?
-      LIMIT 1
-      ''',
-          variables: [Variable.withString(reference)],
-        )
-        .get();
-    if (rows.isEmpty) return null;
-    final row = rows.first;
-    return SearchHit(
-      kind: 'hadith',
-      reference: reference,
-      arabicText: row.readNullable<String>('arabic_text'),
-      translationText: row.readNullable<String>('translation_text'),
-      languageCode: row.readNullable<String>('language_code'),
-      narrationId: row.read<int>('narration_id'),
-    );
+    return null;
   }
 }
 

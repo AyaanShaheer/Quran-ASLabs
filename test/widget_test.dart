@@ -71,14 +71,6 @@ Future<SharedPreferences> _pumpApp(WidgetTester tester) async {
     ),
     fixtureHadeethEncEntries(),
   );
-  await DatasetImporter(db).importHadith(
-    fixtureManifest(
-      recordCounts: const {},
-      sourceName: 'Fixture Hadith Source (synthetic)',
-      datasetVersion: 'fixture-hadith-1',
-    ),
-    validHadithFixture(),
-  );
 
   final fakeAudio = FakeAudioPlaybackService();
   addTearDown(fakeAudio.dispose);
@@ -230,7 +222,7 @@ void main() {
     await _flushDisposal(tester);
   });
 
-  testWidgets('Hadith tab opens collection and narration detail', (
+  testWidgets('Hadith tab shows Selected Hadiths and Duas sections', (
     tester,
   ) async {
     await _pumpApp(tester);
@@ -242,20 +234,14 @@ void main() {
       ),
     );
     await _settle(tester);
-    expect(find.text('Fixture Collection'), findsOneWidget);
+    expect(find.text('Selected Hadiths'), findsOneWidget);
+    expect(find.text('Duas'), findsOneWidget);
+    expect(find.text('Quranic supplications by topic'), findsOneWidget);
 
-    await tester.tap(find.text('Fixture Collection'));
+    await tester.tap(find.text('Duas'));
     await _settle(tester);
-    expect(find.text('fixture narration alpha text'), findsWidgets);
-
-    await tester.tap(find.text('fixture narration alpha text').first);
-    await _settle(tester);
-    // n1 carries a fixture grading (scholar + source kept separate).
-    expect(
-      find.text('Fixture Scholar — Fixture Grading Source'),
-      findsOneWidget,
-    );
-    expect(find.text('fixture-grade-a'), findsOneWidget);
+    expect(find.text('Marriage & Family'), findsWidgets);
+    expect(find.text('25:74'), findsWidgets);
 
     await _flushDisposal(tester);
   });

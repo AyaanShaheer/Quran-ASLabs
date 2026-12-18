@@ -91,32 +91,6 @@ void main() {
     expect(await db.select(db.surahs).get(), hasLength(2));
   });
 
-  test(
-    'hadith import preserves references and keeps missing grading missing',
-    () async {
-      final manifest = fixtureManifest(
-        recordCounts: const {},
-        scope: 'partial',
-      );
-      final result = await importer.importHadith(
-        manifest,
-        validHadithFixture(),
-      );
-      expect(result.recordCounts['narrations'], 2);
-
-      final narrations = await db.select(db.hadithNarrations).get();
-      expect(narrations.map((n) => n.referenceNumber), containsAll(['1', '2']));
-      expect(
-        narrations.every((n) => n.numberingScheme == 'fixture-scheme'),
-        isTrue,
-      );
-
-      final gradings = await db.select(db.hadithGradings).get();
-      expect(gradings, hasLength(1)); // n2 has NO grading row — stays missing
-      expect(gradings.single.scholar, 'Fixture Scholar');
-    },
-  );
-
   test('verified manifest with recorded terms registers the licence', () async {
     final db2 = AppDatabase.memory();
     addTearDown(db2.close);

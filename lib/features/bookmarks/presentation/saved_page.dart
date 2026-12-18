@@ -5,6 +5,8 @@ import 'package:go_router/go_router.dart';
 import '../../../app/localization/app_localizations.dart';
 import '../../../app/theme/app_tokens.dart';
 import '../../../core/widgets/empty_state.dart';
+import '../../duas/domain/dua_entry.dart';
+import '../../duas/presentation/dua_labels.dart';
 import '../../reading_progress/presentation/reading_progress_providers.dart';
 import 'bookmark_providers.dart';
 
@@ -109,71 +111,7 @@ class _HadithBookmarksTab extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final async = ref.watch(hadithBookmarksProvider);
-    final body = async.when(
-      loading: () => const Center(child: CircularProgressIndicator()),
-      error: (e, _) => EmptyState(
-        icon: Icons.error_outline,
-        title: l10n.dataLoadError,
-        message: '$e',
-      ),
-      data: (entries) {
-        if (entries.isEmpty) {
-          return EmptyState(
-            icon: Icons.bookmark_outline,
-            title: l10n.bookmarks,
-            message: l10n.noBookmarksYet,
-          );
-        }
-        return ListView.builder(
-          itemCount: entries.length,
-          itemBuilder: (context, index) {
-            final entry = entries[index];
-            return ListTile(
-              leading: const Icon(Icons.bookmark),
-              title: Text(
-                entry.reference,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
-              subtitle: Directionality(
-                textDirection: TextDirection.rtl,
-                child: Text(
-                  entry.arabicText,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-              trailing: IconButton(
-                icon: const Icon(Icons.delete_outline),
-                tooltip: l10n.remove,
-                onPressed: () => ref
-                    .read(bookmarkRepositoryProvider)
-                    .removeBookmark(entry.bookmarkId),
-              ),
-              onTap: () =>
-                  context.push('/hadith/narration/${entry.narrationId}'),
-            );
-          },
-        );
-      },
-    );
-    return Column(
-      children: [
-        Expanded(child: body),
-        const _HadeethEncBookmarksSection(),
-      ],
-    );
-  }
-}
-
-class _HadeethEncBookmarksSection extends ConsumerWidget {
-  const _HadeethEncBookmarksSection();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final entries = ref.watch(hadeethEncBookmarksProvider).value ?? const [];
-    if (entries.isEmpty) return const SizedBox.shrink();
+    final async = ref.watch(hadeethEncBookmarksProvider);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -190,30 +128,107 @@ class _HadeethEncBookmarksSection extends ConsumerWidget {
                 ?.copyWith(fontWeight: FontWeight.w700),
           ),
         ),
+        Expanded(
+          child: async.when(
+            loading: () => const Center(child: CircularProgressIndicator()),
+            error: (e, _) => EmptyState(
+              icon: Icons.error_outline,
+              title: l10n.dataLoadError,
+              message: '$e',
+            ),
+            data: (entries) {
+              if (entries.isEmpty) {
+                return EmptyState(
+                  icon: Icons.bookmark_outline,
+                  title: l10n.bookmarks,
+                  message: l10n.noBookmarksYet,
+                );
+              }
+              return ListView.builder(
+                itemCount: entries.length,
+                itemBuilder: (context, index) {
+                  final entry = entries[index];
+                  return ListTile(
+                    leading: const Icon(Icons.favorite),
+                    title: Text(
+                      entry.titleAr,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    subtitle: Directionality(
+                      textDirection: TextDirection.rtl,
+                      child: Text(
+                        entry.arabicText,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                    trailing: IconButton(
+                      icon: const Icon(Icons.delete_outline),
+                      tooltip: l10n.remove,
+                      onPressed: () => ref
+                          .read(bookmarkRepositoryProvider)
+                          .removeBookmark(entry.bookmarkId),
+                    ),
+                    onTap: () =>
+                        context.push('/hadith/selected/${entry.hadeethEncId}'),
+                  );
+                },
+              );
+            },
+          ),
+        ),
+        const _DuaBookmarksSection(),
+      ],
+    );
+  }
+}
+
+class _DuaBookmarksSection extends ConsumerWidget {
+  const _DuaBookmarksSection();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final ids = ref.watch(duaBookmarksProvider).value ?? const <int>[];
+    final entries = [
+      for (final id in ids)
+        if (duaById(id) != null) duaById(id)!,
+    ];
+    if (entries.isEmpty) return const SizedBox.shrink();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.lg,
+            AppSpacing.md,
+            AppSpacing.lg,
+            AppSpacing.sm,
+          ),
+          child: Text(
+            l10n.duasTitle,
+            style: Theme.of(context).textTheme.titleSmall
+                ?.copyWith(fontWeight: FontWeight.w700),
+          ),
+        ),
         for (final entry in entries)
           ListTile(
-            leading: const Icon(Icons.favorite),
+            leading: Icon(duaCategoryIcon(entry.category)),
             title: Text(
-              entry.titleAr,
+              '${entry.reference} · ${duaCategoryLabel(l10n, entry.category)}',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
-            subtitle: Directionality(
-              textDirection: TextDirection.rtl,
-              child: Text(
-                entry.arabicText,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ),
             trailing: IconButton(
               icon: const Icon(Icons.delete_outline),
-              tooltip: 'Remove',
+              tooltip: l10n.remove,
               onPressed: () => ref
                   .read(bookmarkRepositoryProvider)
-                  .removeBookmark(entry.bookmarkId),
+                  .toggleDuaBookmark(entry.id),
             ),
-            onTap: () => context.push('/hadith/selected/${entry.hadeethEncId}'),
+            onTap: () => context.push('/hadith/duas/${entry.id}'),
           ),
       ],
     );

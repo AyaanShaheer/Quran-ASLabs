@@ -3,7 +3,7 @@ description: "Quran & Sunnah Companion — a free, offline-first Quran and Hadit
 publish_to: 'none'
 
 # Keep in sync with AppConfig.appVersion (lib/app/configuration/app_config.dart).
-version: 1.0.0+3
+version: 1.0.0+4
 
 environment:
   sdk: ^3.14.3
@@ -46,9 +46,6 @@ flutter:
     - assets/data/quran-tanzil-1.1/manifest.json
     - assets/data/quran-tanzil-1.1/quran.json
     - assets/data/quran-tanzil-1.1/LICENSE_NOTICE.txt
-    - assets/data/hadith-odbl/manifest.json
-    - assets/data/hadith-odbl/hadith.json
-    - assets/data/hadith-odbl/LICENSE_NOTICE.txt
     - assets/data/hadeethenc-v1/manifest.json
     - assets/data/hadeethenc-v1/hadeethenc.json
     - assets/data/hadeethenc-v1/LICENSE_NOTICE.txt

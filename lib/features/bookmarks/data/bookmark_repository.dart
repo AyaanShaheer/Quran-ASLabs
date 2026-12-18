@@ -59,25 +59,6 @@ class AyahNoteEntry {
   String get reference => '$surahNumber:$ayahNumber';
 }
 
-/// A bookmarked narration resolved for display/navigation.
-class HadithBookmarkEntry {
-  const HadithBookmarkEntry({
-    required this.bookmarkId,
-    required this.narrationId,
-    required this.collectionName,
-    required this.referenceNumber,
-    required this.arabicText,
-  });
-
-  final int bookmarkId;
-  final int narrationId;
-  final String collectionName;
-  final String referenceNumber;
-  final String arabicText;
-
-  String get reference => '$collectionName $referenceNumber';
-}
-
 /// Local bookmarks and personal notes. Everything stays on-device.
 class BookmarkRepository {
   BookmarkRepository(this._db);
@@ -85,8 +66,8 @@ class BookmarkRepository {
   final AppDatabase _db;
 
   static const _ayahType = 'ayah';
-  static const _hadithType = 'hadith';
   static const _hadeethEncType = 'hadeethenc';
+  static const _duaType = 'dua';
   static const _noteAyahType = 'ayah';
 
   // --- Bookmarks -----------------------------------------------------------
@@ -211,6 +192,24 @@ class BookmarkRepository {
     });
   }
 
+  // --- Dua bookmarks (content id = stable DuaEntry id) ------------------
+
+  Stream<Set<int>> watchBookmarkedDuaIds() {
+    final query = _db.select(_db.bookmarks)
+      ..where((t) => t.contentType.equals(_duaType));
+    return query.watch().map((rows) => rows.map((r) => r.contentId).toSet());
+  }
+
+  /// Bookmarked dua ids, newest first (resolved to entries by the UI).
+  Stream<List<int>> watchDuaBookmarks() {
+    final query = _db.select(_db.bookmarks)
+      ..where((t) => t.contentType.equals(_duaType))
+      ..orderBy([(t) => OrderingTerm.desc(t.createdAt)]);
+    return query.watch().map((rows) => rows.map((r) => r.contentId).toList());
+  }
+
+  Future<bool> toggleDuaBookmark(int duaId) => _toggleBookmark(_duaType, duaId);
+
   Future<bool> toggleHadeethEncBookmark(int entryRowId) =>
       _toggleBookmark(_hadeethEncType, entryRowId);
 
@@ -303,50 +302,6 @@ class BookmarkRepository {
       }
       return entries;
     });
-  }
-
-  // --- Hadith bookmarks ------------------------------------------------------
-
-  Stream<Set<int>> watchBookmarkedHadithIds() {
-    final query = _db.select(_db.bookmarks)
-      ..where((t) => t.contentType.equals(_hadithType));
-    return query.watch().map((rows) => rows.map((r) => r.contentId).toSet());
-  }
-
-  Stream<List<HadithBookmarkEntry>> watchHadithBookmarks() {
-    final query = _db.select(_db.bookmarks)
-      ..where((t) => t.contentType.equals(_hadithType))
-      ..orderBy([(t) => OrderingTerm.desc(t.createdAt)]);
-    return query.watch().asyncMap((rows) async {
-      final entries = <HadithBookmarkEntry>[];
-      for (final row in rows) {
-        final entry = await _resolveHadithBookmark(row);
-        if (entry != null) entries.add(entry);
-      }
-      return entries;
-    });
-  }
-
-  /// Toggles a hadith bookmark. Returns the new bookmarked state.
-  Future<bool> toggleHadithBookmark(int narrationId) =>
-      _toggleBookmark(_hadithType, narrationId);
-
-  Future<HadithBookmarkEntry?> _resolveHadithBookmark(Bookmark row) async {
-    final narration = await (_db.select(
-      _db.hadithNarrations,
-    )..where((t) => t.id.equals(row.contentId))).getSingleOrNull();
-    if (narration == null) return null;
-    final collection = await (_db.select(
-      _db.hadithCollections,
-    )..where((t) => t.id.equals(narration.collectionId))).getSingleOrNull();
-    if (collection == null) return null;
-    return HadithBookmarkEntry(
-      bookmarkId: row.id,
-      narrationId: row.contentId,
-      collectionName: collection.name,
-      referenceNumber: narration.referenceNumber,
-      arabicText: narration.arabicText ?? '',
-    );
   }
 
   Future<bool> _toggleBookmark(String contentType, int contentId) async {

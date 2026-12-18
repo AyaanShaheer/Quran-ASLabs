@@ -21,9 +21,6 @@ abstract final class SeedService {
   static const String _manifestAsset =
       'assets/data/quran-tanzil-1.1/manifest.json';
   static const String _quranAsset = 'assets/data/quran-tanzil-1.1/quran.json';
-  static const String _hadithManifestAsset =
-      'assets/data/hadith-odbl/manifest.json';
-  static const String _hadithAsset = 'assets/data/hadith-odbl/hadith.json';
   static const String _hadeethEncManifestAsset =
       'assets/data/hadeethenc-v1/manifest.json';
   static const String _hadeethEncAsset =
@@ -54,35 +51,6 @@ abstract final class SeedService {
     );
     await DatasetImporter(db)
         .importQuran(manifest, dataset, actualChecksumSha256: checksum);
-    return true;
-  }
-
-  /// Seeds the bundled Open-Hadith-Data Arabic collections (ODbL).
-  /// Returns true if an import happened.
-  static Future<bool> ensureHadithSeeded(AppDatabase db) async {
-    final manifestText = await rootBundle.loadString(_hadithManifestAsset);
-    final manifest = DatasetManifest.fromJson(
-      jsonDecode(manifestText) as Map<String, dynamic>,
-    );
-
-    final existing =
-        await (db.select(db.sources)..where(
-              (t) =>
-                  t.name.equals(manifest.sourceName) &
-                  t.datasetVersion.equals(manifest.datasetVersion),
-            ))
-            .getSingleOrNull();
-    if (existing != null) return false;
-
-    final hadithBytes = await rootBundle
-        .load(_hadithAsset)
-        .then((data) => data.buffer.asUint8List());
-    final checksum = sha256.convert(hadithBytes).toString();
-    final dataset = HadithDatasetFile.fromJson(
-      jsonDecode(utf8.decode(hadithBytes)) as Map<String, dynamic>,
-    );
-    await DatasetImporter(db)
-        .importHadith(manifest, dataset, actualChecksumSha256: checksum);
     return true;
   }
 

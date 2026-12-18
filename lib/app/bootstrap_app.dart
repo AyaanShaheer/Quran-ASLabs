@@ -53,18 +53,15 @@ class _BootstrapAppState extends State<BootstrapApp> {
     final stopwatch = Stopwatch()..start();
     try {
       final seededQuran = await SeedService.ensureQuranSeeded(widget.database);
-      final seededHadith = await SeedService.ensureHadithSeeded(
-        widget.database,
-      );
       final seededHadeethEnc = await SeedService.ensureHadeethEncSeeded(
         widget.database,
       );
-      if (seededQuran || seededHadith || seededHadeethEnc) {
+      if (seededQuran || seededHadeethEnc) {
         await SearchRepository(widget.database).rebuildIndex();
       }
       debugPrint(
         'Seeding finished in ${stopwatch.elapsedMilliseconds}ms '
-        '(quran=$seededQuran hadith=$seededHadith hadeethEnc=$seededHadeethEnc)',
+        '(quran=$seededQuran hadeethEnc=$seededHadeethEnc)',
       );
     } catch (e, st) {
       // Seeding failure must not crash startup: the app then shows its

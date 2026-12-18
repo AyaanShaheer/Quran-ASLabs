@@ -4,10 +4,10 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/widgets/app_shell.dart';
 import '../../features/bookmarks/presentation/saved_page.dart';
+import '../../features/duas/presentation/dua_detail_page.dart';
+import '../../features/duas/presentation/duas_list_page.dart';
 import '../../features/hadith/presentation/hadeethenc_detail_page.dart';
 import '../../features/hadith/presentation/hadeethenc_list_page.dart';
-import '../../features/hadith/presentation/hadith_collection_page.dart';
-import '../../features/hadith/presentation/hadith_narration_page.dart';
 import '../../features/hadith/presentation/hadith_page.dart';
 import '../../features/home/presentation/home_page.dart';
 import '../../features/quran/presentation/quran_page.dart';
@@ -74,13 +74,6 @@ final routerProvider = Provider<GoRouter>((ref) {
                 builder: (context, state) => const HadithPage(),
                 routes: [
                   GoRoute(
-                    path: 'collection/:id',
-                    builder: (context, state) => HadithCollectionPage(
-                      collectionId:
-                          int.tryParse(state.pathParameters['id']!) ?? 0,
-                    ),
-                  ),
-                  GoRoute(
                     path: 'selected',
                     builder: (context, state) => const HadeethEncListPage(),
                   ),
@@ -92,10 +85,13 @@ final routerProvider = Provider<GoRouter>((ref) {
                     ),
                   ),
                   GoRoute(
-                    path: 'narration/:id',
-                    builder: (context, state) => HadithNarrationPage(
-                      narrationId:
-                          int.tryParse(state.pathParameters['id']!) ?? 0,
+                    path: 'duas',
+                    builder: (context, state) => const DuasListPage(),
+                  ),
+                  GoRoute(
+                    path: 'duas/:id',
+                    builder: (context, state) => DuaDetailPage(
+                      duaId: int.tryParse(state.pathParameters['id']!) ?? 0,
                     ),
                   ),
                 ],

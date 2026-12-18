@@ -40,11 +40,11 @@ void main() {
     return sourceId;
   }
 
-  test('v1 schema creates all tables and sets user_version=1', () async {
+  test('v3 schema creates all tables and sets user_version=3', () async {
     final versionRows = await db
         .customSelect('PRAGMA user_version')
         .getSingle();
-    expect(versionRows.read<int>('user_version'), 2);
+    expect(versionRows.read<int>('user_version'), 3);
 
     final fkRows = await db.customSelect('PRAGMA foreign_keys').getSingle();
     expect(fkRows.read<int>('foreign_keys'), 1);
@@ -59,12 +59,6 @@ void main() {
       'surahs',
       'ayahs',
       'translations',
-      'hadith_collections',
-      'hadith_books',
-      'hadith_chapters',
-      'hadith_narrations',
-      'hadith_translations',
-      'hadith_gradings',
       'bookmarks',
       'reading_progress',
       'personal_notes',
@@ -74,7 +68,7 @@ void main() {
     ]) {
       expect(names, contains(expected), reason: 'missing table $expected');
     }
-    expect(db.schemaVersion, 2);
+    expect(db.schemaVersion, 3);
   });
 
   test('foreign keys are enforced (ayah with unknown surah fails)', () async {

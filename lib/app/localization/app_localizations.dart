@@ -291,6 +291,28 @@ class AppLocalizations {
   );
   String get hadithOfTheDayTitle => _t('Hadith of the Day', 'آج کی حدیث');
 
+  // Milestone 9: duas section (Quranic supplications by topic)
+  String get duasTitle => _t('Duas', 'دعائیں');
+  String get duasSubtitle =>
+      _t('Quranic supplications by topic', 'موضوع کے اعتبار سے قرآنی دعائیں');
+  String get duasSourceNote => _t(
+    'Dua texts are Quran verses shown verbatim with their references. '
+        'Translations: Saheeh International (EN) · Fateh Muhammad '
+        'Jalandhry (UR), per your settings.',
+    'دعا کے الفاظ قرآن کی آیات ہیں، حوالے کے ساتھ لفظ بہ لفظ دکھائے گئے ہیں۔ '
+        'ترجمہ: آپ کی سیٹنگز کے مطابق صحیح انٹرنیشنل (انگریزی) · فتح محمد جالندھری (اردو)۔',
+  );
+  String get duaCatMarriage => _t('Marriage & Family', 'شادی اور خاندان');
+  String get duaCatSuccess => _t('Success & Ease', 'کامیابی اور آسانی');
+  String get duaCatSleep => _t('Sleep & Night', 'نیند اور رات');
+  String get duaCatForgiveness => _t('Forgiveness', 'مغفرت');
+  String get duaCatProvision => _t('Provision & Sustenance', 'رزق');
+  String get duaCatPeace => _t('Peace & Relief', 'سکون اور پریشانی سے نجات');
+  String get duaCatGuidance => _t('Guidance', 'ہدایت');
+  String get duaCatParents => _t('For Parents', 'والدین کے لیے');
+  String get bookmarkDua => _t('Bookmark dua', 'دعا بک مارک کریں');
+  String get shareDua => _t('Share dua', 'دعا شیئر کریں');
+
   String _t(String en, String ur) => isUrdu ? ur : en;
 }
 

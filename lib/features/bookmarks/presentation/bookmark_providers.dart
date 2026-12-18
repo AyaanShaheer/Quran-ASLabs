@@ -27,14 +27,6 @@ final ayahNoteEntriesProvider = StreamProvider<List<AyahNoteEntry>>(
   (ref) => ref.watch(bookmarkRepositoryProvider).watchAyahNoteEntries(),
 );
 
-final bookmarkedHadithIdsProvider = StreamProvider<Set<int>>(
-  (ref) => ref.watch(bookmarkRepositoryProvider).watchBookmarkedHadithIds(),
-);
-
-final hadithBookmarksProvider = StreamProvider<List<HadithBookmarkEntry>>(
-  (ref) => ref.watch(bookmarkRepositoryProvider).watchHadithBookmarks(),
-);
-
 final bookmarkedHadeethEncIdsProvider = StreamProvider<Set<int>>(
   (ref) => ref.watch(bookmarkRepositoryProvider).watchBookmarkedHadeethEncIds(),
 );
@@ -43,3 +35,11 @@ final hadeethEncBookmarksProvider =
     StreamProvider<List<HadeethEncBookmarkEntry>>(
       (ref) => ref.watch(bookmarkRepositoryProvider).watchHadeethEncBookmarks(),
     );
+
+final bookmarkedDuaIdsProvider = StreamProvider<Set<int>>(
+  (ref) => ref.watch(bookmarkRepositoryProvider).watchBookmarkedDuaIds(),
+);
+
+final duaBookmarksProvider = StreamProvider<List<int>>(
+  (ref) => ref.watch(bookmarkRepositoryProvider).watchDuaBookmarks(),
+);

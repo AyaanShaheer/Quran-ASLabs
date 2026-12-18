@@ -28,12 +28,13 @@ Future<void> main(List<String> args) async {
     return;
   }
 
-  // One directory = one source dataset (one manifest). Quran and Hadith
-  // datasets come from different sources, so they are imported separately.
+  // One directory = one source dataset (one manifest). Hadith collection
+  // import was removed with the collections feature (Milestone 9); the
+  // loader still parses hadith.json for the verifier CLI.
   if (loaded.quran != null && loaded.hadith != null) {
     stderr.writeln(
       'Dataset directory contains both quran.json and hadith.json. '
-      'Split them into separate single-source directories and import each.',
+      'Hadith import is no longer supported; import quran.json only.',
     );
     exitCode = 2;
     return;
@@ -50,17 +51,6 @@ Future<void> main(List<String> args) async {
       );
       stdout.writeln(
         'Imported Quran: source #${result.sourceId} '
-        '${result.recordCounts}',
-      );
-    }
-    if (loaded.hadith != null) {
-      final result = await importer.importHadith(
-        loaded.manifest,
-        loaded.hadith!,
-        actualChecksumSha256: loaded.combinedChecksum,
-      );
-      stdout.writeln(
-        'Imported Hadith: source #${result.sourceId} '
         '${result.recordCounts}',
       );
     }

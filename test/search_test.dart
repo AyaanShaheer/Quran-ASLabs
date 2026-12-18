@@ -24,19 +24,11 @@ Future<AppDatabase> seededDb() async {
       );
   final importer = DatasetImporter(db);
   await importer.importQuran(fixtureManifest(), validQuranFixture());
-  await importer.importHadith(
-    fixtureManifest(
-      recordCounts: const {},
-      sourceName: 'Fixture Hadith Source (synthetic)',
-      datasetVersion: 'fixture-hadith-1',
-    ),
-    validHadithFixture(),
-  );
   return db;
 }
 
 void main() {
-  test('fallback LIKE search finds ayah and hadith references', () async {
+  test('fallback LIKE search finds ayah references', () async {
     final db = await seededDb();
     addTearDown(db.close);
     final repo = SearchRepository(db, fts5AvailableOverride: false);
@@ -52,9 +44,6 @@ void main() {
     // Display text comes from source tables, unmodified.
     final hit = bright.firstWhere((h) => h.reference == '1:3');
     expect(hit.translationText, contains('bright morning'));
-
-    final fixtureHits = await repo.search('fixture narration', kind: 'hadith');
-    expect(fixtureHits.map((h) => h.reference), containsAll(['1', '2']));
 
     // Arabic-side (source text) matching also works.
     final arabicSide = await repo.search('alpha');

@@ -31,7 +31,7 @@ void main() {
     expect(entries, isEmpty);
 
     final version = await db.customSelect('PRAGMA user_version').getSingle();
-    expect(version.read<int>('user_version'), 2);
+    expect(version.read<int>('user_version'), 3);
 
     final kept = await db.customSelect('SELECT note FROM keep_me').getSingle();
     expect(kept.read<String>('note'), 'preserved');
