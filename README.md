@@ -5,7 +5,7 @@ Quran (Arabic + licensed translations), exploring authentic Hadith collections,
 searching, bookmarking, and tracking explicit reading progress.
 
 > > **Status: Prototype stoppoint published (Milestones 0–8 complete).**
-> Verified end-to-end on an Android emulator; 77/77 tests pass. Release
+> Verified end-to-end on an Android emulator; 74/74 tests pass. Release
 > signing is wired for an owner-held keystore — current downloadable APK
 > is a debug-signed prototype build (see signing note below).
 >
@@ -17,13 +17,16 @@ searching, bookmarking, and tracking explicit reading progress.
 > “Selected Hadiths” section (2,328 narrations, English/Urdu, verbatim
 > from HadeethEnc.com, credited on every screen).
 >
-> **Milestone 9 in progress (one feature at a time):** step 1 (UI) done —
-> animated ambient background (drifting emerald/gold/teal fields + faint
-> star lattice; static with reduced motion) and teal accent. Complete
-> Bukhari/Muslim English translations were researched 2026-12-18: no
-> lawful redistributable source exists today (see the L-07 log in
-> `docs/CONTENT_LICENSES.md`), so collections stay Arabic with the
-> Selected Hadiths EN/UR section. Dashboard (graphs/reflection) is next.
+> **Milestone 9 in progress (one feature at a time):** UI done — falling
+> stars animation (twinkling stars + shooting stars with gold trails over
+> an emerald-to-gold wash; static with reduced motion). Sahih al-Bukhari /
+> Sahih Muslim collections removed from the app by product decision
+> (Arabic-only; Selected Hadiths EN/UR remain — collections can return
+> when a licensed translation source is obtained). New **Duas** section:
+> 26 Quranic supplications grouped by topic (Marriage & Family, Success &
+> Ease, Sleep & Night, Forgiveness, Provision, Peace & Relief, Guidance,
+> For Parents), each with Arabic, translation and exact Quran reference.
+> Dashboard (graphs/reflection) is next.
 
 ## Download the Android APK (prototype)
 
@@ -34,7 +37,7 @@ Open that link on your Android phone, download the file, then tap it and
 choose **Install** (allow installs from your browser if prompted). All
 releases: https://github.com/AyaanShaheer/Quran-ASLabs/releases
 
-- SHA-256 (prototype APK, 74.0 MB): `632f522c5bdf5a6c81e6d44c774dcf1592675d06a21698337048e003502f559c`
+- SHA-256 (prototype APK, 70.9 MB): `b3e98082dbb7266046de4cae99b9ce034b978170685b710c54fdd2d8a475fe49`
 - ⚠️ This prototype is signed with a debug certificate for testing. A
   future properly-signed release will require uninstalling it first
   (different signature). Details: `docs/releases/1.0.0.md`.
