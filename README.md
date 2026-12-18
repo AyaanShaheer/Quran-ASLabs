@@ -5,7 +5,7 @@ Quran (Arabic + licensed translations), exploring authentic Hadith collections,
 searching, bookmarking, and tracking explicit reading progress.
 
 > > **Status: Prototype stoppoint published (Milestones 0–8 complete).**
-> Verified end-to-end on an Android emulator; 75/75 tests pass. Release
+> Verified end-to-end on an Android emulator; 77/77 tests pass. Release
 > signing is wired for an owner-held keystore — current downloadable APK
 > is a debug-signed prototype build (see signing note below).
 >
@@ -26,7 +26,7 @@ Open that link on your Android phone, download the file, then tap it and
 choose **Install** (allow installs from your browser if prompted). All
 releases: https://github.com/AyaanShaheer/Quran-ASLabs/releases
 
-- SHA-256 (prototype APK, 74.0 MB): `cca9f02d72a3c83df7c1531f68e5e439c86e8cbde09f08e5748ebf166a32e85e`
+- SHA-256 (prototype APK, 74.0 MB): `632f522c5bdf5a6c81e6d44c774dcf1592675d06a21698337048e003502f559c`
 - ⚠️ This prototype is signed with a debug certificate for testing. A
   future properly-signed release will require uninstalling it first
   (different signature). Details: `docs/releases/1.0.0.md`.
