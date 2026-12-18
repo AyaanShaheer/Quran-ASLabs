@@ -16,6 +16,14 @@ searching, bookmarking, and tracking explicit reading progress.
 > lazy-built reader list (smooth scrolling in long surahs), and a
 > “Selected Hadiths” section (2,328 narrations, English/Urdu, verbatim
 > from HadeethEnc.com, credited on every screen).
+>
+> **Milestone 9 in progress (one feature at a time):** step 1 (UI) done —
+> animated ambient background (drifting emerald/gold/teal fields + faint
+> star lattice; static with reduced motion) and teal accent. Complete
+> Bukhari/Muslim English translations were researched 2026-12-18: no
+> lawful redistributable source exists today (see the L-07 log in
+> `docs/CONTENT_LICENSES.md`), so collections stay Arabic with the
+> Selected Hadiths EN/UR section. Dashboard (graphs/reflection) is next.
 
 ## Download the Android APK (prototype)
 
