@@ -25,6 +25,21 @@ class AyahBookmarkEntry {
   String get reference => '$surahNumber:$ayahNumber';
 }
 
+/// A bookmarked HadeethEnc selected narration.
+class HadeethEncBookmarkEntry {
+  const HadeethEncBookmarkEntry({
+    required this.bookmarkId,
+    required this.hadeethEncId,
+    required this.titleAr,
+    required this.arabicText,
+  });
+
+  final int bookmarkId;
+  final int hadeethEncId;
+  final String titleAr;
+  final String arabicText;
+}
+
 /// A personal note resolved to its ayah.
 class AyahNoteEntry {
   const AyahNoteEntry({
@@ -71,6 +86,7 @@ class BookmarkRepository {
 
   static const _ayahType = 'ayah';
   static const _hadithType = 'hadith';
+  static const _hadeethEncType = 'hadeethenc';
   static const _noteAyahType = 'ayah';
 
   // --- Bookmarks -----------------------------------------------------------
@@ -159,6 +175,44 @@ class BookmarkRepository {
       createdAt: row.createdAt,
     );
   }
+
+  // --- HadeethEnc selected-narration bookmarks -------------------------
+
+  Stream<Set<int>> watchBookmarkedHadeethEncIds() {
+    final query = _db.select(_db.bookmarks)
+      ..where((t) => t.contentType.equals(_hadeethEncType));
+    return query.watch().map((rows) => rows.map((r) => r.contentId).toSet());
+  }
+
+  Stream<List<HadeethEncBookmarkEntry>> watchHadeethEncBookmarks() {
+    final query = _db.select(_db.bookmarks)
+      ..where((t) => t.contentType.equals(_hadeethEncType))
+      ..orderBy([(t) => OrderingTerm.desc(t.createdAt)]);
+    return query.watch().asyncMap((rows) async {
+      final entries = <HadeethEncBookmarkEntry>[];
+      for (final row in rows) {
+        final entry = await _db
+            .customSelect(
+              'SELECT * FROM hadeeth_enc_entries WHERE hadeeth_enc_id = ?',
+              variables: [Variable.withInt(row.contentId)],
+            )
+            .getSingleOrNull();
+        if (entry == null) continue;
+        entries.add(
+          HadeethEncBookmarkEntry(
+            bookmarkId: row.id,
+            hadeethEncId: entry.read<int>('hadeeth_enc_id'),
+            titleAr: entry.read<String>('title_ar'),
+            arabicText: entry.read<String>('matn_ar'),
+          ),
+        );
+      }
+      return entries;
+    });
+  }
+
+  Future<bool> toggleHadeethEncBookmark(int entryRowId) =>
+      _toggleBookmark(_hadeethEncType, entryRowId);
 
   // --- Personal notes (local only, never generated) ------------------------
 

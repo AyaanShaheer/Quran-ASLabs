@@ -57,6 +57,20 @@ class AppSettingsNotifier extends Notifier<AppSettings> {
 
   Future<void> setWarmTheme(bool value) =>
       _update(state.copyWith(isWarmTheme: value));
+
+  Future<void> setLocation(double latitude, double longitude) =>
+      _update(state.copyWithLocation(latitude, longitude));
+
+  Future<void> setPrayerMethod(String method, {bool customized = true}) =>
+      _update(
+        state.copyWith(
+          prayerMethod: method,
+          prayerMethodCustomized: customized,
+        ),
+      );
+
+  Future<void> setMadhab(String madhab) =>
+      _update(state.copyWith(madhab: madhab == 'shafi' ? 'shafi' : 'hanafi'));
 }
 
 final appSettingsProvider = NotifierProvider<AppSettingsNotifier, AppSettings>(

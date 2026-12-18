@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../app/localization/app_localizations.dart';
@@ -17,10 +18,12 @@ import 'quran_providers.dart';
 
 /// Quran reader for one surah (optionally opened at a juz start or ayah).
 ///
-/// Shows the verbatim Arabic from the local dataset plus the selected
-/// translation, with per-ayah bookmark / explicit mark-read / note / share.
-/// Opening the reader records the opening position only — progress counts
-/// change solely via the explicit mark-read action.
+/// Lazy list (ScrollablePositionedList): only visible ayahs are built, so
+/// long surahs scroll smoothly; opening positions via initialScrollIndex
+/// and follows audio playback. Shows verbatim Arabic plus the selected
+/// translation, with per-ayah bookmark / explicit mark-read / note /
+/// share. Opening records position only — progress counts change solely
+/// via the explicit mark-read action.
 class QuranReaderPage extends ConsumerStatefulWidget {
   const QuranReaderPage({
     super.key,
@@ -40,13 +43,46 @@ class QuranReaderPage extends ConsumerStatefulWidget {
 }
 
 class _QuranReaderPageState extends ConsumerState<QuranReaderPage> {
-  final _scrollController = ScrollController();
-  final _itemKeys = <int, GlobalKey>{};
+  final _itemScrollController = ItemScrollController();
+  final _itemPositionsListener = ItemPositionsListener.create();
   int? _positionedForAyah;
+  int? _loadedSurahNumber;
+  List<int> _loadedAyahNumbers = const [];
+  ProviderSubscription<AsyncValue<AudioUiState>>? _audioSub;
+
+  @override
+  void initState() {
+    super.initState();
+    _audioSub = ref.listenManual<AsyncValue<AudioUiState>>(audioStateProvider, (
+      prev,
+      next,
+    ) {
+      final state = next.value;
+      if (state == null ||
+          !state.isPlaying ||
+          state.surahNumber != _loadedSurahNumber) {
+        return;
+      }
+      if (prev?.value?.ayahNumber == state.ayahNumber &&
+          prev?.value?.surahNumber == state.surahNumber) {
+        return;
+      }
+      final ayahNumber = state.ayahNumber;
+      if (ayahNumber == null) return;
+      final index = _loadedAyahNumbers.indexOf(ayahNumber);
+      if (index < 0) return;
+      _itemScrollController.scrollTo(
+        index: index + 1, // +1 for the header item
+        duration: const Duration(milliseconds: 350),
+        curve: Curves.easeInOut,
+        alignment: 0.05,
+      );
+    });
+  }
 
   @override
   void dispose() {
-    _scrollController.dispose();
+    _audioSub?.close();
     super.dispose();
   }
 
@@ -105,11 +141,17 @@ class _QuranReaderPageState extends ConsumerState<QuranReaderPage> {
         }
         final detail = value.detail;
         final surah = detail.surah;
+        _loadedSurahNumber = surah.number;
+        _loadedAyahNumbers = [for (final a in detail.ayahs) a.ayahNumber];
         final marked =
             ref.watch(markedAyahNumbersProvider(surah.number)).value ??
             const <int>{};
 
         _schedulePositioning(surah.number, value.startAyah);
+        final startIndex = (value.startAyah - 1).clamp(
+          0,
+          detail.ayahs.isEmpty ? 0 : detail.ayahs.length - 1,
+        );
 
         return Scaffold(
           appBar: AppBar(
@@ -134,68 +176,67 @@ class _QuranReaderPageState extends ConsumerState<QuranReaderPage> {
           body: Column(
             children: [
               Expanded(
-                child: SingleChildScrollView(
-                  controller: _scrollController,
+                child: ScrollablePositionedList.builder(
+                  itemScrollController: _itemScrollController,
+                  itemPositionsListener: _itemPositionsListener,
+                  initialScrollIndex: startIndex + 1,
+                  initialAlignment: 0,
                   padding: const EdgeInsets.only(bottom: AppSpacing.xxl),
-                  child: Column(
-                    children: [
-                      _SurahHeader(
+                  itemCount: detail.ayahs.length + 1,
+                  itemBuilder: (context, index) {
+                    if (index == 0) {
+                      return _SurahHeader(
                         surah: surah,
                         arabicFontSize: settings.arabicFontSize,
                         onPlaySurah: () => _playFrom(detail, 0),
                         onDownloadSurah: () => _downloadSurah(detail),
-                      ),
-                      for (final ayah in detail.ayahs)
-                        GestureDetector(
-                          key: _itemKeys.putIfAbsent(
-                            ayah.ayahNumber,
-                            () => GlobalKey(),
-                          ),
-                          onTap: () =>
-                              _recordOpened(surah.number, ayah.ayahNumber),
-                          child: AyahBlock(
-                            arabicText: ayah.arabicText,
-                            translationText: settings.arabicOnlyReading
-                                ? null
-                                : ayah.translationFor(language),
-                            reference: ayah.reference,
-                            juzNumber: ayah.juzNumber,
-                            translationIsRtl: language == 'ur',
-                            arabicFontSize: settings.arabicFontSize,
-                            translationFontSize: settings.translationFontSize,
-                            isBookmarked: bookmarkedIds.contains(ayah.id),
-                            isMarkedRead: marked.contains(ayah.ayahNumber),
-                            hasNote: (notes[ayah.id] ?? '').trim().isNotEmpty,
-                            onBookmark: () => ref
-                                .read(bookmarkRepositoryProvider)
-                                .toggleAyahBookmark(ayah.id),
-                            onToggleMarkedRead: () => ref
-                                .read(readingProgressRepositoryProvider)
-                                .setExplicitlyMarked(
-                                  surah.number,
-                                  ayah.ayahNumber,
-                                  !marked.contains(ayah.ayahNumber),
-                                ),
-                            onNote: () => _showNoteDialog(
-                              ayahId: ayah.id,
-                              initialNote: notes[ayah.id] ?? '',
-                            ),
-                            onShare: () => _shareAyah(surah, ayah, language),
-                            isAudioPlaying:
-                                audioState.isPlaying &&
-                                audioState.isCurrentAyah(
-                                  surah.number,
-                                  ayah.ayahNumber,
-                                ),
-                            onPlayAudio: () => _onPlayAyahPressed(
-                              detail,
+                      );
+                    }
+                    final ayah = detail.ayahs[index - 1];
+                    return GestureDetector(
+                      onTap: () => _recordOpened(surah.number, ayah.ayahNumber),
+                      child: AyahBlock(
+                        arabicText: ayah.arabicText,
+                        translationText: settings.arabicOnlyReading
+                            ? null
+                            : ayah.translationFor(language),
+                        reference: ayah.reference,
+                        juzNumber: ayah.juzNumber,
+                        translationIsRtl: language == 'ur',
+                        arabicFontSize: settings.arabicFontSize,
+                        translationFontSize: settings.translationFontSize,
+                        isBookmarked: bookmarkedIds.contains(ayah.id),
+                        isMarkedRead: marked.contains(ayah.ayahNumber),
+                        hasNote: (notes[ayah.id] ?? '').trim().isNotEmpty,
+                        onBookmark: () => ref
+                            .read(bookmarkRepositoryProvider)
+                            .toggleAyahBookmark(ayah.id),
+                        onToggleMarkedRead: () => ref
+                            .read(readingProgressRepositoryProvider)
+                            .setExplicitlyMarked(
+                              surah.number,
                               ayah.ayahNumber,
-                              audioState,
+                              !marked.contains(ayah.ayahNumber),
                             ),
-                          ),
+                        onNote: () => _showNoteDialog(
+                          ayahId: ayah.id,
+                          initialNote: notes[ayah.id] ?? '',
                         ),
-                    ],
-                  ),
+                        onShare: () => _shareAyah(surah, ayah, language),
+                        isAudioPlaying:
+                            audioState.isPlaying &&
+                            audioState.isCurrentAyah(
+                              surah.number,
+                              ayah.ayahNumber,
+                            ),
+                        onPlayAudio: () => _onPlayAyahPressed(
+                          detail,
+                          ayah.ayahNumber,
+                          audioState,
+                        ),
+                      ),
+                    );
+                  },
                 ),
               ),
               if (audioState.hasTrack) _AudioMiniBar(state: audioState),
@@ -277,16 +318,6 @@ class _QuranReaderPageState extends ConsumerState<QuranReaderPage> {
       ref
           .read(readingProgressRepositoryProvider)
           .recordOpened(surahNumber, startAyah);
-      if (startAyah > 1) {
-        final keyContext = _itemKeys[startAyah]?.currentContext;
-        if (keyContext != null) {
-          Scrollable.ensureVisible(
-            keyContext,
-            duration: Duration.zero,
-            alignment: 0,
-          );
-        }
-      }
     });
   }
 

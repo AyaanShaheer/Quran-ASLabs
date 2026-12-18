@@ -171,6 +171,8 @@ class _SearchPageState extends ConsumerState<SearchPage> {
                     )
                   : hit.kind == 'hadith' && hit.narrationId != null
                   ? () => context.push('/hadith/narration/${hit.narrationId}')
+                  : hit.kind == 'selected' && hit.hadeethEncId != null
+                  ? () => context.push('/hadith/selected/${hit.hadeethEncId}')
                   : null,
             );
           },

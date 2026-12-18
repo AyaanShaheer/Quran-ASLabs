@@ -8,16 +8,19 @@ import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/section_card.dart';
 import '../../audio/domain/audio_state.dart';
 import '../../audio/presentation/audio_providers.dart';
-import '../../bookmarks/presentation/bookmark_providers.dart';
+import '../../hadith/presentation/hadith_of_day_card.dart';
+import '../../prayer/presentation/prayer_times_card.dart';
+import '../../prayer/presentation/qibla_card.dart';
 import '../../quran/presentation/quran_providers.dart';
 import '../../reading_progress/data/reading_progress_repository.dart';
 import '../../reading_progress/presentation/reading_progress_providers.dart';
-import '../../settings/presentation/settings_providers.dart';
 
-/// Premium dashboard. Every statistic is derived from local records
-/// (reading progress, explicit marks, bookmarks) — nothing is fabricated.
-/// Featured ayah/hadith cards appear only once records approved for
-/// featuring exist in the dataset; until then an honest notice is shown.
+/// Premium dashboard (Milestone 8 layout, per product feedback):
+/// greeting → Hadith of the Day → Prayer Times → Qibla → Continue
+/// Reading → quick actions → recent activity. Every statistic is
+/// derived from local records; "My Quran Journey" lives in the Quran
+/// section now. Featured-content cards remain deferred until records
+/// approved for featuring exist.
 class HomePage extends ConsumerWidget {
   const HomePage({super.key});
 
@@ -25,17 +28,12 @@ class HomePage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    final settings = ref.watch(appSettingsProvider);
     final shell = StatefulNavigationShell.of(context);
 
     final lastOpened = ref.watch(lastOpenedProvider).value;
-    final markedCount = ref.watch(markedReadCountProvider).value ?? 0;
-    final markedToday = ref.watch(markedReadTodayCountProvider).value ?? 0;
-    final savedCount = ref.watch(ayahBookmarkCountProvider).value ?? 0;
     final recent = ref.watch(recentProgressProvider).value ?? const [];
     final audioState =
         ref.watch(audioStateProvider).value ?? const AudioUiState();
-    final goal = settings.dailyGoalAyahs;
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.navHome)),
@@ -57,6 +55,12 @@ class HomePage extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: AppSpacing.xl),
+          const HadithOfDayCard(),
+          const SizedBox(height: AppSpacing.lg),
+          const PrayerTimesCard(),
+          const SizedBox(height: AppSpacing.lg),
+          const QiblaCard(),
+          const SizedBox(height: AppSpacing.lg),
 
           // Continue reading — exact saved position from progress records.
           SectionCard(
@@ -75,67 +79,6 @@ class HomePage extends ConsumerWidget {
                 else
                   _ContinueReadingBody(entry: lastOpened),
               ],
-            ),
-          ),
-          const SizedBox(height: AppSpacing.lg),
-
-          // My Quran journey — counts from explicit marks/bookmarks only.
-          SectionCard(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SectionHeader(title: l10n.myJourney),
-                Row(
-                  children: [
-                    Expanded(
-                      child: _StatTile(
-                        value: '$markedCount',
-                        label: l10n.markedAsRead,
-                      ),
-                    ),
-                    Expanded(
-                      child: _StatTile(
-                        value: '$goal ${l10n.ayahs}',
-                        label: l10n.dailyGoal,
-                      ),
-                    ),
-                    Expanded(
-                      child: _StatTile(
-                        value: '$savedCount',
-                        label: l10n.savedVerses,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: AppSpacing.md),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(AppSpacing.xs),
-                  child: LinearProgressIndicator(
-                    value: goal == 0 ? 0 : (markedToday / goal).clamp(0, 1),
-                    minHeight: 8,
-                    backgroundColor: theme.colorScheme.primary.withValues(
-                      alpha: 0.12,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.sm),
-                Text(
-                  '$markedToday / $goal ${l10n.ayahsPerDay}',
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: theme.colorScheme.onSurface.withValues(alpha: 0.66),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: AppSpacing.lg),
-
-          // Featured content: no records are approved for featuring yet.
-          SectionCard(
-            child: EmptyState(
-              icon: Icons.verified_outlined,
-              title: l10n.awaitingVerificationTitle,
-              message: l10n.awaitingVerificationBody,
             ),
           ),
           const SizedBox(height: AppSpacing.lg),
@@ -181,7 +124,7 @@ class HomePage extends ConsumerWidget {
             icon: Icons.headphones_outlined,
             label: l10n.continueListening,
             subtitle: audioState.hasTrack
-                ? '${l10n.surahTitle(audioState.surahNumber ?? 0)} · '
+                ? '${l10n.surahTitle(audioState.surahNumber ?? 0)} \u00b7 '
                       '${audioState.surahNumber}:${audioState.ayahNumber}'
                 : l10n.continueListeningEmpty,
             onTap: audioState.hasTrack
@@ -213,7 +156,7 @@ class HomePage extends ConsumerWidget {
                       contentPadding: EdgeInsets.zero,
                       leading: const Icon(Icons.menu_book_outlined),
                       title: Text(
-                        '${entry.surahNameArabic} · ${entry.reference}',
+                        '${entry.surahNameArabic} \u00b7 ${entry.reference}',
                       ),
                       subtitle: Text(
                         entry.explicitlyMarkedRead
@@ -275,37 +218,6 @@ class _ContinueReadingBody extends ConsumerWidget {
             '/quran/surah/${entry.surahNumber}?ayah=${entry.ayahNumber}',
           ),
           child: Text(l10n.resumeReading),
-        ),
-      ],
-    );
-  }
-}
-
-class _StatTile extends StatelessWidget {
-  const _StatTile({required this.value, required this.label});
-
-  final String value;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Column(
-      children: [
-        Text(
-          value,
-          style: theme.textTheme.titleLarge?.copyWith(
-            fontWeight: FontWeight.w700,
-            color: theme.colorScheme.primary,
-          ),
-        ),
-        const SizedBox(height: AppSpacing.xs),
-        Text(
-          label,
-          textAlign: TextAlign.center,
-          style: theme.textTheme.bodySmall?.copyWith(
-            color: theme.colorScheme.onSurface.withValues(alpha: 0.66),
-          ),
         ),
       ],
     );

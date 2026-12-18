@@ -6,7 +6,7 @@ abstract final class AppConfig {
   static const String appName = 'Quran & Sunnah Companion';
 
   /// Must stay in sync with `version:` in pubspec.yaml.
-  static const String appVersion = '1.0.0+1';
+  static const String appVersion = '1.0.0+2';
 
   static const String applicationId = 'com.quranandsunnah.companion';
 

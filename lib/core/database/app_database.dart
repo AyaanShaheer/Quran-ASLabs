@@ -32,6 +32,7 @@ part 'app_database.g.dart';
     PersonalNotes,
     ReadingSessions,
     AppSettingsEntries,
+    HadeethEncEntries,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -51,7 +52,7 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -59,8 +60,10 @@ class AppDatabase extends _$AppDatabase {
       await m.createAll();
     },
     onUpgrade: (m, from, to) async {
-      // No upgrades yet (v1). Future steps go here, guarded by version,
-      // e.g.: if (from < 2) { ... }
+      if (from < 2) {
+        // v2 (Milestone 8): HadeethEnc selected-narrations table.
+        await m.createTable(hadeethEncEntries);
+      }
     },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');

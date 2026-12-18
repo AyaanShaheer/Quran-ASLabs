@@ -92,7 +92,13 @@ void main() {
     await _settle(tester);
     expect(tester.takeException(), isNull, reason: 'Surah list overflow at 2x');
 
-    // Reader at 2x.
+    // Reader at 2x (first surah sits below the Journey card at this size).
+    await tester.fling(
+      find.byType(ListView).first,
+      const Offset(0, -400),
+      1000,
+    );
+    await _settle(tester);
     await tester.tap(find.text('FixtureSurahAlpha').first);
     await _settle(tester);
     expect(tester.takeException(), isNull, reason: 'Reader overflow at 2x');

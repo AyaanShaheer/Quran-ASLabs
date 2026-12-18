@@ -44,7 +44,7 @@ void main() {
     final versionRows = await db
         .customSelect('PRAGMA user_version')
         .getSingle();
-    expect(versionRows.read<int>('user_version'), 1);
+    expect(versionRows.read<int>('user_version'), 2);
 
     final fkRows = await db.customSelect('PRAGMA foreign_keys').getSingle();
     expect(fkRows.read<int>('foreign_keys'), 1);
@@ -70,10 +70,11 @@ void main() {
       'personal_notes',
       'reading_sessions',
       'app_settings_entries',
+      'hadeeth_enc_entries',
     ]) {
       expect(names, contains(expected), reason: 'missing table $expected');
     }
-    expect(db.schemaVersion, 1);
+    expect(db.schemaVersion, 2);
   });
 
   test('foreign keys are enforced (ayah with unknown surah fails)', () async {

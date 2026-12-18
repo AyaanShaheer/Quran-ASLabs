@@ -16,6 +16,11 @@ class AppSettings {
     this.selectedReciterId = 'ar.alafasy',
     this.arabicOnlyReading = false,
     this.isWarmTheme = false,
+    this.latitude,
+    this.longitude,
+    this.prayerMethod = 'muslimWorldLeague',
+    this.prayerMethodCustomized = false,
+    this.madhab = 'hanafi',
   });
 
   const AppSettings.defaults()
@@ -27,7 +32,12 @@ class AppSettings {
       selectedTranslationCode = 'en',
       selectedReciterId = 'ar.alafasy',
       arabicOnlyReading = false,
-      isWarmTheme = false;
+      isWarmTheme = false,
+      latitude = null,
+      longitude = null,
+      prayerMethod = 'muslimWorldLeague',
+      prayerMethodCustomized = false,
+      madhab = 'hanafi';
 
   final ThemeMode themeMode;
   final String localeCode;
@@ -47,6 +57,24 @@ class AppSettings {
   /// Warm parchment reading theme (overrides light/dark when on).
   final bool isWarmTheme;
 
+  /// Last known device location for prayer times/Qibla (null until granted).
+  final double? latitude;
+  final double? longitude;
+
+  /// adhan_dart CalculationMethodParameters factory key (see PrayerService).
+  final String prayerMethod;
+
+  /// True once the user explicitly picks a method (disables auto-defaults).
+  final bool prayerMethodCustomized;
+
+  /// 'hanafi' | 'shafi' (Asr calculation).
+  final String madhab;
+
+  bool get hasLocation => latitude != null && longitude != null;
+
+  AppSettings copyWithLocation(double lat, double lng) =>
+      copyWith(latitude: lat, longitude: lng);
+
   Locale get locale => Locale(localeCode);
 
   AppSettings copyWith({
@@ -59,6 +87,11 @@ class AppSettings {
     String? selectedReciterId,
     bool? arabicOnlyReading,
     bool? isWarmTheme,
+    double? latitude,
+    double? longitude,
+    String? prayerMethod,
+    bool? prayerMethodCustomized,
+    String? madhab,
   }) {
     return AppSettings(
       themeMode: themeMode ?? this.themeMode,
@@ -71,10 +104,16 @@ class AppSettings {
       selectedReciterId: selectedReciterId ?? this.selectedReciterId,
       arabicOnlyReading: arabicOnlyReading ?? this.arabicOnlyReading,
       isWarmTheme: isWarmTheme ?? this.isWarmTheme,
+      latitude: latitude ?? this.latitude,
+      longitude: longitude ?? this.longitude,
+      prayerMethod: prayerMethod ?? this.prayerMethod,
+      prayerMethodCustomized:
+          prayerMethodCustomized ?? this.prayerMethodCustomized,
+      madhab: madhab ?? this.madhab,
     );
   }
 
-  Map<String, Object> toJson() {
+  Map<String, Object?> toJson() {
     return {
       'themeMode': themeMode.name,
       'localeCode': localeCode,
@@ -85,6 +124,11 @@ class AppSettings {
       'selectedReciterId': selectedReciterId,
       'arabicOnlyReading': arabicOnlyReading,
       'isWarmTheme': isWarmTheme,
+      if (latitude != null) 'latitude': latitude,
+      if (longitude != null) 'longitude': longitude,
+      'prayerMethod': prayerMethod,
+      'prayerMethodCustomized': prayerMethodCustomized,
+      'madhab': madhab,
     };
   }
 
@@ -124,11 +168,26 @@ class AppSettings {
           : defaults.selectedReciterId,
       arabicOnlyReading: json['arabicOnlyReading'] == true,
       isWarmTheme: json['isWarmTheme'] == true,
+      latitude: _validCoordinate(json['latitude'], -90, 90),
+      longitude: _validCoordinate(json['longitude'], -180, 180),
+      prayerMethod:
+          (json['prayerMethod'] is String &&
+              (json['prayerMethod'] as String).isNotEmpty)
+          ? json['prayerMethod']! as String
+          : defaults.prayerMethod,
+      prayerMethodCustomized: json['prayerMethodCustomized'] == true,
+      madhab: json['madhab'] == 'shafi' ? 'shafi' : 'hanafi',
     );
   }
 
   static double _asDouble(Object? value, double fallback) =>
       value is num ? value.toDouble() : fallback;
+
+  static double? _validCoordinate(Object? value, double min, double max) {
+    if (value is! num) return null;
+    final d = value.toDouble();
+    return (d >= min && d <= max) ? d : null;
+  }
 
   static int _asInt(Object? value, int fallback) =>
       value is num ? value.toInt() : fallback;
@@ -144,7 +203,12 @@ class AppSettings {
       other.selectedTranslationCode == selectedTranslationCode &&
       other.selectedReciterId == selectedReciterId &&
       other.arabicOnlyReading == arabicOnlyReading &&
-      other.isWarmTheme == isWarmTheme;
+      other.isWarmTheme == isWarmTheme &&
+      other.latitude == latitude &&
+      other.longitude == longitude &&
+      other.prayerMethod == prayerMethod &&
+      other.prayerMethodCustomized == prayerMethodCustomized &&
+      other.madhab == madhab;
 
   @override
   int get hashCode => Object.hash(
@@ -157,5 +221,10 @@ class AppSettings {
     selectedReciterId,
     arabicOnlyReading,
     isWarmTheme,
+    latitude,
+    longitude,
+    prayerMethod,
+    prayerMethodCustomized,
+    madhab,
   );
 }

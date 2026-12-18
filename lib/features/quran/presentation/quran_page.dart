@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../app/localization/app_localizations.dart';
 import '../../../app/theme/app_tokens.dart';
 import '../../../core/widgets/empty_state.dart';
+import '../../reading_progress/presentation/journey_card.dart';
 import 'quran_providers.dart';
 
 /// Quran section: surah list (searchable) and juz navigation, both driven
@@ -82,6 +83,7 @@ class _SurahList extends ConsumerWidget {
                     (s.transliteration?.toLowerCase().contains(q) ?? false) ||
                     (s.nameEnglish?.toLowerCase().contains(q) ?? false);
               }).toList();
+        final showJourney = query.trim().isEmpty;
         return Column(
           children: [
             Padding(
@@ -117,9 +119,22 @@ class _SurahList extends ConsumerWidget {
                       message: l10n.noSurahsMatch,
                     )
                   : ListView.builder(
-                      itemCount: filtered.length,
+                      // Journey card is the first list item (scrolls away,
+                      // never squeezes the tab at large text scales).
+                      itemCount: filtered.length + (showJourney ? 1 : 0),
                       itemBuilder: (context, index) {
-                        final surah = filtered[index];
+                        if (showJourney && index == 0) {
+                          return const Padding(
+                            padding: EdgeInsets.fromLTRB(
+                              AppSpacing.lg,
+                              AppSpacing.md,
+                              AppSpacing.lg,
+                              AppSpacing.md,
+                            ),
+                            child: JourneyCard(),
+                          );
+                        }
+                        final surah = filtered[showJourney ? index - 1 : index];
                         return ListTile(
                           leading: CircleAvatar(child: Text('${surah.number}')),
                           title: Row(

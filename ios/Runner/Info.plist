@@ -6,6 +6,8 @@
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Your location is used on-device to calculate prayer times and the Qibla direction. It is never transmitted or stored anywhere else.</string>
 	<key>CFBundleDisplayName</key>
 	<string>Quran &amp; Sunnah Companion</string>
 	<key>CFBundleExecutable</key>

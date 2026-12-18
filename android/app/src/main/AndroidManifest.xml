@@ -1,6 +1,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- Quran audio streaming/downloading from the Islamic Network CDN only. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Prayer times / Qibla: coarse+fine location, user-granted at runtime. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <application
         android:label="Quran &amp; Sunnah Companion"
         android:name="${applicationName}"

@@ -1,0 +1,31 @@
+{
+  "source_name": "HadeethEnc.com — Encyclopedia of Translated Prophetic Hadiths",
+  "source_url": "https://hadeethenc.com/en",
+  "dataset_version": "en-v1.25.0+ur-v1.36.0",
+  "language": "ar+en+ur",
+  "edition": "HadeethEnc selected narrations (EN v1.25.0, UR v1.36.0, AR cross-check v1.8.0)",
+  "license": "HadeethEnc Terms and Policies (republication with conditions)",
+  "license_terms_summary": "Contents of the translations can be downloaded and republished under: (1) no modification, addition, or deletion of the content; (2) clearly refer to the publisher/source (HadeethEnc.com); (3) mention the version number when republishing; (4) keep the translation version information inside the document; (5) notify the source of any note on the translation; (6) update translations according to the latest version issued; (7) no inappropriate advertisements when displaying the content. This app is free with no advertisements; texts are stored verbatim (outer trim only) and credited on every screen.",
+  "license_reference_url": "https://hadeethenc.com/en",
+  "license_redistribution_ok": true,
+  "attribution_requirements": "HadeethEnc.com (Association for Serving Islamic Content in Languages) — EN v1.25.0 (2026-05-10 17:43:35 (v1.25.0)), UR v1.36.0 (2026-05-25 14:39:55 (v1.36.0)). Version information kept in this manifest and LICENSE_NOTICE.txt.",
+  "import_date": "2026-12-18",
+  "source_checksum_sha256": "616f92e6ef9e3c5030ae9b3e7bb1a0b84c53e8e198e562595909d127289101b4",
+  "verification_status": "verified",
+  "scope": "partial",
+  "record_counts": {
+    "entries": 2328,
+    "entries_with_ur": 2220
+  },
+  "numbering_scheme": "HadeethEnc entry id (source URL id)",
+  "restrictions": [
+    "No modification, addition, or deletion of the content",
+    "Credit HadeethEnc.com; keep version information in the document",
+    "No inappropriate advertisements when displaying"
+  ],
+  "raw_input_sha256": {
+    "he-en.csv": "a65e73317685f69cee26e56d2376516e375557b2e48a1d109a7eff5a6f07f48a",
+    "he-ur.csv": "9c31cf57c4722a5147131fdcb29023b3ecf53b2a4e88f30ad84e7278f3a1be95",
+    "he-ar.csv": "81d58b15f67efe56a8e12dd274953019ad643e13b28500978c33bd6ecdcfed74"
+  }
+}

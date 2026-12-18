@@ -61,6 +61,16 @@ Future<SharedPreferences> _pumpApp(WidgetTester tester) async {
         ),
       );
   await DatasetImporter(db).importQuran(fixtureManifest(), validQuranFixture());
+  await DatasetImporter(db).importHadeethEnc(
+    fixtureManifest(
+      recordCounts: const {},
+      sourceName: 'Fixture HadeethEnc (synthetic)',
+      datasetVersion: 'fixture-he-1',
+      licenseTermsSummary: 'fixture terms recorded by a human reviewer',
+      licenseRedistributionOk: true,
+    ),
+    fixtureHadeethEncEntries(),
+  );
   await DatasetImporter(db).importHadith(
     fixtureManifest(
       recordCounts: const {},
@@ -168,10 +178,13 @@ void main() {
     expect(find.text('Saved'), findsWidgets);
     expect(find.text('More'), findsWidgets);
 
-    // Home dashboard: greeting + journey stats (0) + verification notice.
+    // Home dashboard (M8 layout): greeting, Hadith of the Day with
+    // translation, prayer-times location prompt, continue reading.
     expect(find.text('Assalamu alaikum'), findsOneWidget);
+    expect(find.text('Hadith of the Day'), findsOneWidget);
+    expect(find.textContaining('fixture english narration'), findsWidgets);
+    expect(find.text('Use my location'), findsWidgets);
     expect(find.text('Continue reading'), findsOneWidget);
-    expect(find.text('Content awaiting verification'), findsOneWidget);
 
     await _flushDisposal(tester);
   });
@@ -189,6 +202,8 @@ void main() {
     );
     await _settle(tester);
 
+    // Journey dashboard lives in the Quran section now (M8).
+    expect(find.text('My Quran journey'), findsOneWidget);
     expect(find.text('Surahs'), findsOneWidget);
     expect(find.text('Juz'), findsOneWidget);
     // Fixture nameArabic == displayName, so each appears twice (title + name).

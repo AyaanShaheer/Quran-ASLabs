@@ -4,9 +4,10 @@ import 'package:crypto/crypto.dart';
 import 'package:drift/drift.dart';
 import 'package:flutter/services.dart' show rootBundle;
 
-import '../database/app_database.dart';
+import '../database/app_database.dart' hide HadeethEncEntry;
 import 'dataset_importer.dart';
 import 'dataset_models.dart';
+import '../../features/hadith/domain/hadeethenc_entry.dart';
 
 /// First-launch seeding of bundled datasets into the local database.
 ///
@@ -23,6 +24,10 @@ abstract final class SeedService {
   static const String _hadithManifestAsset =
       'assets/data/hadith-odbl/manifest.json';
   static const String _hadithAsset = 'assets/data/hadith-odbl/hadith.json';
+  static const String _hadeethEncManifestAsset =
+      'assets/data/hadeethenc-v1/manifest.json';
+  static const String _hadeethEncAsset =
+      'assets/data/hadeethenc-v1/hadeethenc.json';
 
   /// Returns true if seeding performed an import.
   static Future<bool> ensureQuranSeeded(AppDatabase db) async {
@@ -78,6 +83,37 @@ abstract final class SeedService {
     );
     await DatasetImporter(db)
         .importHadith(manifest, dataset, actualChecksumSha256: checksum);
+    return true;
+  }
+
+  /// Seeds the bundled HadeethEnc selected narrations (verbatim, credited).
+  /// Returns true if an import happened.
+  static Future<bool> ensureHadeethEncSeeded(AppDatabase db) async {
+    final manifestText = await rootBundle.loadString(_hadeethEncManifestAsset);
+    final manifest = DatasetManifest.fromJson(
+      jsonDecode(manifestText) as Map<String, dynamic>,
+    );
+    final existing =
+        await (db.select(db.sources)..where(
+              (t) =>
+                  t.name.equals(manifest.sourceName) &
+                  t.datasetVersion.equals(manifest.datasetVersion),
+            ))
+            .getSingleOrNull();
+    if (existing != null) return false;
+
+    final bytes = await rootBundle
+        .load(_hadeethEncAsset)
+        .then((data) => data.buffer.asUint8List());
+    final checksum = sha256.convert(bytes).toString();
+    final decoded = jsonDecode(utf8.decode(bytes)) as Map<String, dynamic>;
+    final rawEntries = decoded['entries'] as List<dynamic>;
+    final entries = [
+      for (final e in rawEntries)
+        HadeethEncEntry.fromJson(e as Map<String, dynamic>),
+    ];
+    await DatasetImporter(db)
+        .importHadeethEnc(manifest, entries, actualChecksumSha256: checksum);
     return true;
   }
 }

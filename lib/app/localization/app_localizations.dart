@@ -247,6 +247,50 @@ class AppLocalizations {
     'تلاوت کا آڈیو: اسلامک نیٹ ورک CDN۔ حقِ طباعت ہر قاری/ادارے کے پاس محفوظ ہے۔',
   );
 
+  String get selectedHadithsTitle => _t('Selected Hadiths', 'منتخب احادیث');
+  String get explanationLabel => _t('Explanation', 'تشریح');
+  String get benefitsLabel => _t('Benefits', 'فوائد');
+  String get gradeLabel => _t('Grade (source)', 'درجہ (ماخذ)');
+
+  // Milestone 8: prayer times, qibla, hadith of the day
+  String get prayerTimesTitle => _t('Prayer Times', 'اوقاتِ نماز');
+  String get prayerFajr => _t('Fajr', 'فجر');
+  String get prayerSunrise => _t('Sunrise', 'طلوع');
+  String get prayerDhuhr => _t('Dhuhr', 'ظہر');
+  String get prayerAsr => _t('Asr', 'عصر');
+  String get prayerMaghrib => _t('Maghrib', 'مغرب');
+  String get prayerIsha => _t('Isha', 'عشاء');
+  String get nextPrayerLabel => _t('Next', 'اگلی نماز');
+  String get useMyLocation => _t('Use my location', 'میری لوکیشن استعمال کریں');
+  String get locationPrompt => _t(
+    'Enable location to see prayer times and the Qibla direction for where you are.',
+    'اپنے مقام کے اوقاتِ نماز اور قبلہ رخ دیکھنے کے لیے لوکیشن فعال کریں۔',
+  );
+  String get locationPermissionDenied => _t(
+    'Location permission denied. Prayer times need your location — grant permission in system settings, then try again.',
+    'لوکیشن کی اجازت مسترد کر دی گئی۔ اوقاتِ نماز کے لیے آپ کی لوکیشن درکار ہے — سسٹم سیٹنگز سے اجازت دیں اور دوبارہ کوشش کریں۔',
+  );
+  String get locationPermissionDeniedForever => _t(
+    'Location permission is permanently denied. Open system settings → Apps → Quran & Sunnah Companion → Permissions → Location, then try again.',
+    'لوکیشن کی اجازت مستقل طور پر مسترد ہے۔ سسٹم سیٹنگز → ایپس → Quran & Sunnah Companion → اجازتیں → لوکیشن کھولیں، پھر دوبارہ کوشش کریں۔',
+  );
+  String get locationServiceDisabled => _t(
+    'Location services are off. Turn on device location, then try again.',
+    'لوکیشن سروسز بند ہیں۔ ڈیوائس کی لوکیشن آن کریں اور دوبارہ کوشش کریں۔',
+  );
+  String get prayerMethodLabel => _t('Calculation method', 'حساب کا طریقہ');
+  String get madhabLabel => _t('Madhab (Asr)', 'مسلک (عصر)');
+  String get madhabHanafi => _t('Hanafi', 'حنفی');
+  String get madhabShafi => _t('Shafi', 'شافعی');
+  String get qiblaTitle => _t('Qibla Direction', 'رخِ قبلہ');
+  String get qiblaFromNorth =>
+      _t('clockwise from North', 'شمال سے گھڑی کی سمت');
+  String get compassCalibrateHint => _t(
+    'Hint: move the phone in a figure-8 to calibrate the compass.',
+    'اشارہ: کمپاس درست کرنے کے لیے فون کو آٹھ (8) کی شکل میں حرکت دیں۔',
+  );
+  String get hadithOfTheDayTitle => _t('Hadith of the Day', 'آج کی حدیث');
+
   String _t(String en, String ur) => isUrdu ? ur : en;
 }
 

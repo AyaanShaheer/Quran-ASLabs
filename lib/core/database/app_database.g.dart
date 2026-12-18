@@ -7220,6 +7220,1179 @@ class AppSettingsEntriesCompanion extends UpdateCompanion<AppSettingsEntry> {
   }
 }
 
+class $HadeethEncEntriesTable extends HadeethEncEntries
+    with TableInfo<$HadeethEncEntriesTable, HadeethEncEntry> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $HadeethEncEntriesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _hadeethEncIdMeta = const VerificationMeta(
+    'hadeethEncId',
+  );
+  @override
+  late final GeneratedColumn<int> hadeethEncId = GeneratedColumn<int>(
+    'hadeeth_enc_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _titleArMeta = const VerificationMeta(
+    'titleAr',
+  );
+  @override
+  late final GeneratedColumn<String> titleAr = GeneratedColumn<String>(
+    'title_ar',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(minTextLength: 1),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _titleEnMeta = const VerificationMeta(
+    'titleEn',
+  );
+  @override
+  late final GeneratedColumn<String> titleEn = GeneratedColumn<String>(
+    'title_en',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _titleUrMeta = const VerificationMeta(
+    'titleUr',
+  );
+  @override
+  late final GeneratedColumn<String> titleUr = GeneratedColumn<String>(
+    'title_ur',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _matnArMeta = const VerificationMeta('matnAr');
+  @override
+  late final GeneratedColumn<String> matnAr = GeneratedColumn<String>(
+    'matn_ar',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(minTextLength: 1),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _matnEnMeta = const VerificationMeta('matnEn');
+  @override
+  late final GeneratedColumn<String> matnEn = GeneratedColumn<String>(
+    'matn_en',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _matnUrMeta = const VerificationMeta('matnUr');
+  @override
+  late final GeneratedColumn<String> matnUr = GeneratedColumn<String>(
+    'matn_ur',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _explanationArMeta = const VerificationMeta(
+    'explanationAr',
+  );
+  @override
+  late final GeneratedColumn<String> explanationAr = GeneratedColumn<String>(
+    'explanation_ar',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _explanationEnMeta = const VerificationMeta(
+    'explanationEn',
+  );
+  @override
+  late final GeneratedColumn<String> explanationEn = GeneratedColumn<String>(
+    'explanation_en',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _explanationUrMeta = const VerificationMeta(
+    'explanationUr',
+  );
+  @override
+  late final GeneratedColumn<String> explanationUr = GeneratedColumn<String>(
+    'explanation_ur',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _benefitsArMeta = const VerificationMeta(
+    'benefitsAr',
+  );
+  @override
+  late final GeneratedColumn<String> benefitsAr = GeneratedColumn<String>(
+    'benefits_ar',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _benefitsEnMeta = const VerificationMeta(
+    'benefitsEn',
+  );
+  @override
+  late final GeneratedColumn<String> benefitsEn = GeneratedColumn<String>(
+    'benefits_en',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _benefitsUrMeta = const VerificationMeta(
+    'benefitsUr',
+  );
+  @override
+  late final GeneratedColumn<String> benefitsUr = GeneratedColumn<String>(
+    'benefits_ur',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _gradeArMeta = const VerificationMeta(
+    'gradeAr',
+  );
+  @override
+  late final GeneratedColumn<String> gradeAr = GeneratedColumn<String>(
+    'grade_ar',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _gradeEnMeta = const VerificationMeta(
+    'gradeEn',
+  );
+  @override
+  late final GeneratedColumn<String> gradeEn = GeneratedColumn<String>(
+    'grade_en',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _gradeUrMeta = const VerificationMeta(
+    'gradeUr',
+  );
+  @override
+  late final GeneratedColumn<String> gradeUr = GeneratedColumn<String>(
+    'grade_ur',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _takhrijArMeta = const VerificationMeta(
+    'takhrijAr',
+  );
+  @override
+  late final GeneratedColumn<String> takhrijAr = GeneratedColumn<String>(
+    'takhrij_ar',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _takhrijEnMeta = const VerificationMeta(
+    'takhrijEn',
+  );
+  @override
+  late final GeneratedColumn<String> takhrijEn = GeneratedColumn<String>(
+    'takhrij_en',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _takhrijUrMeta = const VerificationMeta(
+    'takhrijUr',
+  );
+  @override
+  late final GeneratedColumn<String> takhrijUr = GeneratedColumn<String>(
+    'takhrij_ur',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _linkMeta = const VerificationMeta('link');
+  @override
+  late final GeneratedColumn<String> link = GeneratedColumn<String>(
+    'link',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    hadeethEncId,
+    titleAr,
+    titleEn,
+    titleUr,
+    matnAr,
+    matnEn,
+    matnUr,
+    explanationAr,
+    explanationEn,
+    explanationUr,
+    benefitsAr,
+    benefitsEn,
+    benefitsUr,
+    gradeAr,
+    gradeEn,
+    gradeUr,
+    takhrijAr,
+    takhrijEn,
+    takhrijUr,
+    link,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'hadeeth_enc_entries';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<HadeethEncEntry> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('hadeeth_enc_id')) {
+      context.handle(
+        _hadeethEncIdMeta,
+        hadeethEncId.isAcceptableOrUnknown(
+          data['hadeeth_enc_id']!,
+          _hadeethEncIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_hadeethEncIdMeta);
+    }
+    if (data.containsKey('title_ar')) {
+      context.handle(
+        _titleArMeta,
+        titleAr.isAcceptableOrUnknown(data['title_ar']!, _titleArMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_titleArMeta);
+    }
+    if (data.containsKey('title_en')) {
+      context.handle(
+        _titleEnMeta,
+        titleEn.isAcceptableOrUnknown(data['title_en']!, _titleEnMeta),
+      );
+    }
+    if (data.containsKey('title_ur')) {
+      context.handle(
+        _titleUrMeta,
+        titleUr.isAcceptableOrUnknown(data['title_ur']!, _titleUrMeta),
+      );
+    }
+    if (data.containsKey('matn_ar')) {
+      context.handle(
+        _matnArMeta,
+        matnAr.isAcceptableOrUnknown(data['matn_ar']!, _matnArMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_matnArMeta);
+    }
+    if (data.containsKey('matn_en')) {
+      context.handle(
+        _matnEnMeta,
+        matnEn.isAcceptableOrUnknown(data['matn_en']!, _matnEnMeta),
+      );
+    }
+    if (data.containsKey('matn_ur')) {
+      context.handle(
+        _matnUrMeta,
+        matnUr.isAcceptableOrUnknown(data['matn_ur']!, _matnUrMeta),
+      );
+    }
+    if (data.containsKey('explanation_ar')) {
+      context.handle(
+        _explanationArMeta,
+        explanationAr.isAcceptableOrUnknown(
+          data['explanation_ar']!,
+          _explanationArMeta,
+        ),
+      );
+    }
+    if (data.containsKey('explanation_en')) {
+      context.handle(
+        _explanationEnMeta,
+        explanationEn.isAcceptableOrUnknown(
+          data['explanation_en']!,
+          _explanationEnMeta,
+        ),
+      );
+    }
+    if (data.containsKey('explanation_ur')) {
+      context.handle(
+        _explanationUrMeta,
+        explanationUr.isAcceptableOrUnknown(
+          data['explanation_ur']!,
+          _explanationUrMeta,
+        ),
+      );
+    }
+    if (data.containsKey('benefits_ar')) {
+      context.handle(
+        _benefitsArMeta,
+        benefitsAr.isAcceptableOrUnknown(data['benefits_ar']!, _benefitsArMeta),
+      );
+    }
+    if (data.containsKey('benefits_en')) {
+      context.handle(
+        _benefitsEnMeta,
+        benefitsEn.isAcceptableOrUnknown(data['benefits_en']!, _benefitsEnMeta),
+      );
+    }
+    if (data.containsKey('benefits_ur')) {
+      context.handle(
+        _benefitsUrMeta,
+        benefitsUr.isAcceptableOrUnknown(data['benefits_ur']!, _benefitsUrMeta),
+      );
+    }
+    if (data.containsKey('grade_ar')) {
+      context.handle(
+        _gradeArMeta,
+        gradeAr.isAcceptableOrUnknown(data['grade_ar']!, _gradeArMeta),
+      );
+    }
+    if (data.containsKey('grade_en')) {
+      context.handle(
+        _gradeEnMeta,
+        gradeEn.isAcceptableOrUnknown(data['grade_en']!, _gradeEnMeta),
+      );
+    }
+    if (data.containsKey('grade_ur')) {
+      context.handle(
+        _gradeUrMeta,
+        gradeUr.isAcceptableOrUnknown(data['grade_ur']!, _gradeUrMeta),
+      );
+    }
+    if (data.containsKey('takhrij_ar')) {
+      context.handle(
+        _takhrijArMeta,
+        takhrijAr.isAcceptableOrUnknown(data['takhrij_ar']!, _takhrijArMeta),
+      );
+    }
+    if (data.containsKey('takhrij_en')) {
+      context.handle(
+        _takhrijEnMeta,
+        takhrijEn.isAcceptableOrUnknown(data['takhrij_en']!, _takhrijEnMeta),
+      );
+    }
+    if (data.containsKey('takhrij_ur')) {
+      context.handle(
+        _takhrijUrMeta,
+        takhrijUr.isAcceptableOrUnknown(data['takhrij_ur']!, _takhrijUrMeta),
+      );
+    }
+    if (data.containsKey('link')) {
+      context.handle(
+        _linkMeta,
+        link.isAcceptableOrUnknown(data['link']!, _linkMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {hadeethEncId},
+  ];
+  @override
+  HadeethEncEntry map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return HadeethEncEntry(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      hadeethEncId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}hadeeth_enc_id'],
+      )!,
+      titleAr: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title_ar'],
+      )!,
+      titleEn: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title_en'],
+      ),
+      titleUr: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title_ur'],
+      ),
+      matnAr: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}matn_ar'],
+      )!,
+      matnEn: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}matn_en'],
+      ),
+      matnUr: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}matn_ur'],
+      ),
+      explanationAr: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}explanation_ar'],
+      ),
+      explanationEn: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}explanation_en'],
+      ),
+      explanationUr: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}explanation_ur'],
+      ),
+      benefitsAr: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}benefits_ar'],
+      ),
+      benefitsEn: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}benefits_en'],
+      ),
+      benefitsUr: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}benefits_ur'],
+      ),
+      gradeAr: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}grade_ar'],
+      ),
+      gradeEn: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}grade_en'],
+      ),
+      gradeUr: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}grade_ur'],
+      ),
+      takhrijAr: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}takhrij_ar'],
+      ),
+      takhrijEn: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}takhrij_en'],
+      ),
+      takhrijUr: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}takhrij_ur'],
+      ),
+      link: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}link'],
+      ),
+    );
+  }
+
+  @override
+  $HadeethEncEntriesTable createAlias(String alias) {
+    return $HadeethEncEntriesTable(attachedDatabase, alias);
+  }
+}
+
+class HadeethEncEntry extends DataClass implements Insertable<HadeethEncEntry> {
+  final int id;
+
+  /// The source's own numeric id (URL /hadeethenc.com/en/browse/hadith/<id>).
+  final int hadeethEncId;
+  final String titleAr;
+  final String? titleEn;
+  final String? titleUr;
+  final String matnAr;
+  final String? matnEn;
+  final String? matnUr;
+  final String? explanationAr;
+  final String? explanationEn;
+  final String? explanationUr;
+  final String? benefitsAr;
+  final String? benefitsEn;
+  final String? benefitsUr;
+  final String? gradeAr;
+  final String? gradeEn;
+  final String? gradeUr;
+  final String? takhrijAr;
+  final String? takhrijEn;
+  final String? takhrijUr;
+  final String? link;
+  const HadeethEncEntry({
+    required this.id,
+    required this.hadeethEncId,
+    required this.titleAr,
+    this.titleEn,
+    this.titleUr,
+    required this.matnAr,
+    this.matnEn,
+    this.matnUr,
+    this.explanationAr,
+    this.explanationEn,
+    this.explanationUr,
+    this.benefitsAr,
+    this.benefitsEn,
+    this.benefitsUr,
+    this.gradeAr,
+    this.gradeEn,
+    this.gradeUr,
+    this.takhrijAr,
+    this.takhrijEn,
+    this.takhrijUr,
+    this.link,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['hadeeth_enc_id'] = Variable<int>(hadeethEncId);
+    map['title_ar'] = Variable<String>(titleAr);
+    if (!nullToAbsent || titleEn != null) {
+      map['title_en'] = Variable<String>(titleEn);
+    }
+    if (!nullToAbsent || titleUr != null) {
+      map['title_ur'] = Variable<String>(titleUr);
+    }
+    map['matn_ar'] = Variable<String>(matnAr);
+    if (!nullToAbsent || matnEn != null) {
+      map['matn_en'] = Variable<String>(matnEn);
+    }
+    if (!nullToAbsent || matnUr != null) {
+      map['matn_ur'] = Variable<String>(matnUr);
+    }
+    if (!nullToAbsent || explanationAr != null) {
+      map['explanation_ar'] = Variable<String>(explanationAr);
+    }
+    if (!nullToAbsent || explanationEn != null) {
+      map['explanation_en'] = Variable<String>(explanationEn);
+    }
+    if (!nullToAbsent || explanationUr != null) {
+      map['explanation_ur'] = Variable<String>(explanationUr);
+    }
+    if (!nullToAbsent || benefitsAr != null) {
+      map['benefits_ar'] = Variable<String>(benefitsAr);
+    }
+    if (!nullToAbsent || benefitsEn != null) {
+      map['benefits_en'] = Variable<String>(benefitsEn);
+    }
+    if (!nullToAbsent || benefitsUr != null) {
+      map['benefits_ur'] = Variable<String>(benefitsUr);
+    }
+    if (!nullToAbsent || gradeAr != null) {
+      map['grade_ar'] = Variable<String>(gradeAr);
+    }
+    if (!nullToAbsent || gradeEn != null) {
+      map['grade_en'] = Variable<String>(gradeEn);
+    }
+    if (!nullToAbsent || gradeUr != null) {
+      map['grade_ur'] = Variable<String>(gradeUr);
+    }
+    if (!nullToAbsent || takhrijAr != null) {
+      map['takhrij_ar'] = Variable<String>(takhrijAr);
+    }
+    if (!nullToAbsent || takhrijEn != null) {
+      map['takhrij_en'] = Variable<String>(takhrijEn);
+    }
+    if (!nullToAbsent || takhrijUr != null) {
+      map['takhrij_ur'] = Variable<String>(takhrijUr);
+    }
+    if (!nullToAbsent || link != null) {
+      map['link'] = Variable<String>(link);
+    }
+    return map;
+  }
+
+  HadeethEncEntriesCompanion toCompanion(bool nullToAbsent) {
+    return HadeethEncEntriesCompanion(
+      id: Value(id),
+      hadeethEncId: Value(hadeethEncId),
+      titleAr: Value(titleAr),
+      titleEn: titleEn == null && nullToAbsent
+          ? const Value.absent()
+          : Value(titleEn),
+      titleUr: titleUr == null && nullToAbsent
+          ? const Value.absent()
+          : Value(titleUr),
+      matnAr: Value(matnAr),
+      matnEn: matnEn == null && nullToAbsent
+          ? const Value.absent()
+          : Value(matnEn),
+      matnUr: matnUr == null && nullToAbsent
+          ? const Value.absent()
+          : Value(matnUr),
+      explanationAr: explanationAr == null && nullToAbsent
+          ? const Value.absent()
+          : Value(explanationAr),
+      explanationEn: explanationEn == null && nullToAbsent
+          ? const Value.absent()
+          : Value(explanationEn),
+      explanationUr: explanationUr == null && nullToAbsent
+          ? const Value.absent()
+          : Value(explanationUr),
+      benefitsAr: benefitsAr == null && nullToAbsent
+          ? const Value.absent()
+          : Value(benefitsAr),
+      benefitsEn: benefitsEn == null && nullToAbsent
+          ? const Value.absent()
+          : Value(benefitsEn),
+      benefitsUr: benefitsUr == null && nullToAbsent
+          ? const Value.absent()
+          : Value(benefitsUr),
+      gradeAr: gradeAr == null && nullToAbsent
+          ? const Value.absent()
+          : Value(gradeAr),
+      gradeEn: gradeEn == null && nullToAbsent
+          ? const Value.absent()
+          : Value(gradeEn),
+      gradeUr: gradeUr == null && nullToAbsent
+          ? const Value.absent()
+          : Value(gradeUr),
+      takhrijAr: takhrijAr == null && nullToAbsent
+          ? const Value.absent()
+          : Value(takhrijAr),
+      takhrijEn: takhrijEn == null && nullToAbsent
+          ? const Value.absent()
+          : Value(takhrijEn),
+      takhrijUr: takhrijUr == null && nullToAbsent
+          ? const Value.absent()
+          : Value(takhrijUr),
+      link: link == null && nullToAbsent ? const Value.absent() : Value(link),
+    );
+  }
+
+  factory HadeethEncEntry.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return HadeethEncEntry(
+      id: serializer.fromJson<int>(json['id']),
+      hadeethEncId: serializer.fromJson<int>(json['hadeethEncId']),
+      titleAr: serializer.fromJson<String>(json['titleAr']),
+      titleEn: serializer.fromJson<String?>(json['titleEn']),
+      titleUr: serializer.fromJson<String?>(json['titleUr']),
+      matnAr: serializer.fromJson<String>(json['matnAr']),
+      matnEn: serializer.fromJson<String?>(json['matnEn']),
+      matnUr: serializer.fromJson<String?>(json['matnUr']),
+      explanationAr: serializer.fromJson<String?>(json['explanationAr']),
+      explanationEn: serializer.fromJson<String?>(json['explanationEn']),
+      explanationUr: serializer.fromJson<String?>(json['explanationUr']),
+      benefitsAr: serializer.fromJson<String?>(json['benefitsAr']),
+      benefitsEn: serializer.fromJson<String?>(json['benefitsEn']),
+      benefitsUr: serializer.fromJson<String?>(json['benefitsUr']),
+      gradeAr: serializer.fromJson<String?>(json['gradeAr']),
+      gradeEn: serializer.fromJson<String?>(json['gradeEn']),
+      gradeUr: serializer.fromJson<String?>(json['gradeUr']),
+      takhrijAr: serializer.fromJson<String?>(json['takhrijAr']),
+      takhrijEn: serializer.fromJson<String?>(json['takhrijEn']),
+      takhrijUr: serializer.fromJson<String?>(json['takhrijUr']),
+      link: serializer.fromJson<String?>(json['link']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'hadeethEncId': serializer.toJson<int>(hadeethEncId),
+      'titleAr': serializer.toJson<String>(titleAr),
+      'titleEn': serializer.toJson<String?>(titleEn),
+      'titleUr': serializer.toJson<String?>(titleUr),
+      'matnAr': serializer.toJson<String>(matnAr),
+      'matnEn': serializer.toJson<String?>(matnEn),
+      'matnUr': serializer.toJson<String?>(matnUr),
+      'explanationAr': serializer.toJson<String?>(explanationAr),
+      'explanationEn': serializer.toJson<String?>(explanationEn),
+      'explanationUr': serializer.toJson<String?>(explanationUr),
+      'benefitsAr': serializer.toJson<String?>(benefitsAr),
+      'benefitsEn': serializer.toJson<String?>(benefitsEn),
+      'benefitsUr': serializer.toJson<String?>(benefitsUr),
+      'gradeAr': serializer.toJson<String?>(gradeAr),
+      'gradeEn': serializer.toJson<String?>(gradeEn),
+      'gradeUr': serializer.toJson<String?>(gradeUr),
+      'takhrijAr': serializer.toJson<String?>(takhrijAr),
+      'takhrijEn': serializer.toJson<String?>(takhrijEn),
+      'takhrijUr': serializer.toJson<String?>(takhrijUr),
+      'link': serializer.toJson<String?>(link),
+    };
+  }
+
+  HadeethEncEntry copyWith({
+    int? id,
+    int? hadeethEncId,
+    String? titleAr,
+    Value<String?> titleEn = const Value.absent(),
+    Value<String?> titleUr = const Value.absent(),
+    String? matnAr,
+    Value<String?> matnEn = const Value.absent(),
+    Value<String?> matnUr = const Value.absent(),
+    Value<String?> explanationAr = const Value.absent(),
+    Value<String?> explanationEn = const Value.absent(),
+    Value<String?> explanationUr = const Value.absent(),
+    Value<String?> benefitsAr = const Value.absent(),
+    Value<String?> benefitsEn = const Value.absent(),
+    Value<String?> benefitsUr = const Value.absent(),
+    Value<String?> gradeAr = const Value.absent(),
+    Value<String?> gradeEn = const Value.absent(),
+    Value<String?> gradeUr = const Value.absent(),
+    Value<String?> takhrijAr = const Value.absent(),
+    Value<String?> takhrijEn = const Value.absent(),
+    Value<String?> takhrijUr = const Value.absent(),
+    Value<String?> link = const Value.absent(),
+  }) => HadeethEncEntry(
+    id: id ?? this.id,
+    hadeethEncId: hadeethEncId ?? this.hadeethEncId,
+    titleAr: titleAr ?? this.titleAr,
+    titleEn: titleEn.present ? titleEn.value : this.titleEn,
+    titleUr: titleUr.present ? titleUr.value : this.titleUr,
+    matnAr: matnAr ?? this.matnAr,
+    matnEn: matnEn.present ? matnEn.value : this.matnEn,
+    matnUr: matnUr.present ? matnUr.value : this.matnUr,
+    explanationAr: explanationAr.present
+        ? explanationAr.value
+        : this.explanationAr,
+    explanationEn: explanationEn.present
+        ? explanationEn.value
+        : this.explanationEn,
+    explanationUr: explanationUr.present
+        ? explanationUr.value
+        : this.explanationUr,
+    benefitsAr: benefitsAr.present ? benefitsAr.value : this.benefitsAr,
+    benefitsEn: benefitsEn.present ? benefitsEn.value : this.benefitsEn,
+    benefitsUr: benefitsUr.present ? benefitsUr.value : this.benefitsUr,
+    gradeAr: gradeAr.present ? gradeAr.value : this.gradeAr,
+    gradeEn: gradeEn.present ? gradeEn.value : this.gradeEn,
+    gradeUr: gradeUr.present ? gradeUr.value : this.gradeUr,
+    takhrijAr: takhrijAr.present ? takhrijAr.value : this.takhrijAr,
+    takhrijEn: takhrijEn.present ? takhrijEn.value : this.takhrijEn,
+    takhrijUr: takhrijUr.present ? takhrijUr.value : this.takhrijUr,
+    link: link.present ? link.value : this.link,
+  );
+  HadeethEncEntry copyWithCompanion(HadeethEncEntriesCompanion data) {
+    return HadeethEncEntry(
+      id: data.id.present ? data.id.value : this.id,
+      hadeethEncId: data.hadeethEncId.present
+          ? data.hadeethEncId.value
+          : this.hadeethEncId,
+      titleAr: data.titleAr.present ? data.titleAr.value : this.titleAr,
+      titleEn: data.titleEn.present ? data.titleEn.value : this.titleEn,
+      titleUr: data.titleUr.present ? data.titleUr.value : this.titleUr,
+      matnAr: data.matnAr.present ? data.matnAr.value : this.matnAr,
+      matnEn: data.matnEn.present ? data.matnEn.value : this.matnEn,
+      matnUr: data.matnUr.present ? data.matnUr.value : this.matnUr,
+      explanationAr: data.explanationAr.present
+          ? data.explanationAr.value
+          : this.explanationAr,
+      explanationEn: data.explanationEn.present
+          ? data.explanationEn.value
+          : this.explanationEn,
+      explanationUr: data.explanationUr.present
+          ? data.explanationUr.value
+          : this.explanationUr,
+      benefitsAr: data.benefitsAr.present
+          ? data.benefitsAr.value
+          : this.benefitsAr,
+      benefitsEn: data.benefitsEn.present
+          ? data.benefitsEn.value
+          : this.benefitsEn,
+      benefitsUr: data.benefitsUr.present
+          ? data.benefitsUr.value
+          : this.benefitsUr,
+      gradeAr: data.gradeAr.present ? data.gradeAr.value : this.gradeAr,
+      gradeEn: data.gradeEn.present ? data.gradeEn.value : this.gradeEn,
+      gradeUr: data.gradeUr.present ? data.gradeUr.value : this.gradeUr,
+      takhrijAr: data.takhrijAr.present ? data.takhrijAr.value : this.takhrijAr,
+      takhrijEn: data.takhrijEn.present ? data.takhrijEn.value : this.takhrijEn,
+      takhrijUr: data.takhrijUr.present ? data.takhrijUr.value : this.takhrijUr,
+      link: data.link.present ? data.link.value : this.link,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('HadeethEncEntry(')
+          ..write('id: $id, ')
+          ..write('hadeethEncId: $hadeethEncId, ')
+          ..write('titleAr: $titleAr, ')
+          ..write('titleEn: $titleEn, ')
+          ..write('titleUr: $titleUr, ')
+          ..write('matnAr: $matnAr, ')
+          ..write('matnEn: $matnEn, ')
+          ..write('matnUr: $matnUr, ')
+          ..write('explanationAr: $explanationAr, ')
+          ..write('explanationEn: $explanationEn, ')
+          ..write('explanationUr: $explanationUr, ')
+          ..write('benefitsAr: $benefitsAr, ')
+          ..write('benefitsEn: $benefitsEn, ')
+          ..write('benefitsUr: $benefitsUr, ')
+          ..write('gradeAr: $gradeAr, ')
+          ..write('gradeEn: $gradeEn, ')
+          ..write('gradeUr: $gradeUr, ')
+          ..write('takhrijAr: $takhrijAr, ')
+          ..write('takhrijEn: $takhrijEn, ')
+          ..write('takhrijUr: $takhrijUr, ')
+          ..write('link: $link')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hashAll([
+    id,
+    hadeethEncId,
+    titleAr,
+    titleEn,
+    titleUr,
+    matnAr,
+    matnEn,
+    matnUr,
+    explanationAr,
+    explanationEn,
+    explanationUr,
+    benefitsAr,
+    benefitsEn,
+    benefitsUr,
+    gradeAr,
+    gradeEn,
+    gradeUr,
+    takhrijAr,
+    takhrijEn,
+    takhrijUr,
+    link,
+  ]);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is HadeethEncEntry &&
+          other.id == this.id &&
+          other.hadeethEncId == this.hadeethEncId &&
+          other.titleAr == this.titleAr &&
+          other.titleEn == this.titleEn &&
+          other.titleUr == this.titleUr &&
+          other.matnAr == this.matnAr &&
+          other.matnEn == this.matnEn &&
+          other.matnUr == this.matnUr &&
+          other.explanationAr == this.explanationAr &&
+          other.explanationEn == this.explanationEn &&
+          other.explanationUr == this.explanationUr &&
+          other.benefitsAr == this.benefitsAr &&
+          other.benefitsEn == this.benefitsEn &&
+          other.benefitsUr == this.benefitsUr &&
+          other.gradeAr == this.gradeAr &&
+          other.gradeEn == this.gradeEn &&
+          other.gradeUr == this.gradeUr &&
+          other.takhrijAr == this.takhrijAr &&
+          other.takhrijEn == this.takhrijEn &&
+          other.takhrijUr == this.takhrijUr &&
+          other.link == this.link);
+}
+
+class HadeethEncEntriesCompanion extends UpdateCompanion<HadeethEncEntry> {
+  final Value<int> id;
+  final Value<int> hadeethEncId;
+  final Value<String> titleAr;
+  final Value<String?> titleEn;
+  final Value<String?> titleUr;
+  final Value<String> matnAr;
+  final Value<String?> matnEn;
+  final Value<String?> matnUr;
+  final Value<String?> explanationAr;
+  final Value<String?> explanationEn;
+  final Value<String?> explanationUr;
+  final Value<String?> benefitsAr;
+  final Value<String?> benefitsEn;
+  final Value<String?> benefitsUr;
+  final Value<String?> gradeAr;
+  final Value<String?> gradeEn;
+  final Value<String?> gradeUr;
+  final Value<String?> takhrijAr;
+  final Value<String?> takhrijEn;
+  final Value<String?> takhrijUr;
+  final Value<String?> link;
+  const HadeethEncEntriesCompanion({
+    this.id = const Value.absent(),
+    this.hadeethEncId = const Value.absent(),
+    this.titleAr = const Value.absent(),
+    this.titleEn = const Value.absent(),
+    this.titleUr = const Value.absent(),
+    this.matnAr = const Value.absent(),
+    this.matnEn = const Value.absent(),
+    this.matnUr = const Value.absent(),
+    this.explanationAr = const Value.absent(),
+    this.explanationEn = const Value.absent(),
+    this.explanationUr = const Value.absent(),
+    this.benefitsAr = const Value.absent(),
+    this.benefitsEn = const Value.absent(),
+    this.benefitsUr = const Value.absent(),
+    this.gradeAr = const Value.absent(),
+    this.gradeEn = const Value.absent(),
+    this.gradeUr = const Value.absent(),
+    this.takhrijAr = const Value.absent(),
+    this.takhrijEn = const Value.absent(),
+    this.takhrijUr = const Value.absent(),
+    this.link = const Value.absent(),
+  });
+  HadeethEncEntriesCompanion.insert({
+    this.id = const Value.absent(),
+    required int hadeethEncId,
+    required String titleAr,
+    this.titleEn = const Value.absent(),
+    this.titleUr = const Value.absent(),
+    required String matnAr,
+    this.matnEn = const Value.absent(),
+    this.matnUr = const Value.absent(),
+    this.explanationAr = const Value.absent(),
+    this.explanationEn = const Value.absent(),
+    this.explanationUr = const Value.absent(),
+    this.benefitsAr = const Value.absent(),
+    this.benefitsEn = const Value.absent(),
+    this.benefitsUr = const Value.absent(),
+    this.gradeAr = const Value.absent(),
+    this.gradeEn = const Value.absent(),
+    this.gradeUr = const Value.absent(),
+    this.takhrijAr = const Value.absent(),
+    this.takhrijEn = const Value.absent(),
+    this.takhrijUr = const Value.absent(),
+    this.link = const Value.absent(),
+  }) : hadeethEncId = Value(hadeethEncId),
+       titleAr = Value(titleAr),
+       matnAr = Value(matnAr);
+  static Insertable<HadeethEncEntry> custom({
+    Expression<int>? id,
+    Expression<int>? hadeethEncId,
+    Expression<String>? titleAr,
+    Expression<String>? titleEn,
+    Expression<String>? titleUr,
+    Expression<String>? matnAr,
+    Expression<String>? matnEn,
+    Expression<String>? matnUr,
+    Expression<String>? explanationAr,
+    Expression<String>? explanationEn,
+    Expression<String>? explanationUr,
+    Expression<String>? benefitsAr,
+    Expression<String>? benefitsEn,
+    Expression<String>? benefitsUr,
+    Expression<String>? gradeAr,
+    Expression<String>? gradeEn,
+    Expression<String>? gradeUr,
+    Expression<String>? takhrijAr,
+    Expression<String>? takhrijEn,
+    Expression<String>? takhrijUr,
+    Expression<String>? link,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (hadeethEncId != null) 'hadeeth_enc_id': hadeethEncId,
+      if (titleAr != null) 'title_ar': titleAr,
+      if (titleEn != null) 'title_en': titleEn,
+      if (titleUr != null) 'title_ur': titleUr,
+      if (matnAr != null) 'matn_ar': matnAr,
+      if (matnEn != null) 'matn_en': matnEn,
+      if (matnUr != null) 'matn_ur': matnUr,
+      if (explanationAr != null) 'explanation_ar': explanationAr,
+      if (explanationEn != null) 'explanation_en': explanationEn,
+      if (explanationUr != null) 'explanation_ur': explanationUr,
+      if (benefitsAr != null) 'benefits_ar': benefitsAr,
+      if (benefitsEn != null) 'benefits_en': benefitsEn,
+      if (benefitsUr != null) 'benefits_ur': benefitsUr,
+      if (gradeAr != null) 'grade_ar': gradeAr,
+      if (gradeEn != null) 'grade_en': gradeEn,
+      if (gradeUr != null) 'grade_ur': gradeUr,
+      if (takhrijAr != null) 'takhrij_ar': takhrijAr,
+      if (takhrijEn != null) 'takhrij_en': takhrijEn,
+      if (takhrijUr != null) 'takhrij_ur': takhrijUr,
+      if (link != null) 'link': link,
+    });
+  }
+
+  HadeethEncEntriesCompanion copyWith({
+    Value<int>? id,
+    Value<int>? hadeethEncId,
+    Value<String>? titleAr,
+    Value<String?>? titleEn,
+    Value<String?>? titleUr,
+    Value<String>? matnAr,
+    Value<String?>? matnEn,
+    Value<String?>? matnUr,
+    Value<String?>? explanationAr,
+    Value<String?>? explanationEn,
+    Value<String?>? explanationUr,
+    Value<String?>? benefitsAr,
+    Value<String?>? benefitsEn,
+    Value<String?>? benefitsUr,
+    Value<String?>? gradeAr,
+    Value<String?>? gradeEn,
+    Value<String?>? gradeUr,
+    Value<String?>? takhrijAr,
+    Value<String?>? takhrijEn,
+    Value<String?>? takhrijUr,
+    Value<String?>? link,
+  }) {
+    return HadeethEncEntriesCompanion(
+      id: id ?? this.id,
+      hadeethEncId: hadeethEncId ?? this.hadeethEncId,
+      titleAr: titleAr ?? this.titleAr,
+      titleEn: titleEn ?? this.titleEn,
+      titleUr: titleUr ?? this.titleUr,
+      matnAr: matnAr ?? this.matnAr,
+      matnEn: matnEn ?? this.matnEn,
+      matnUr: matnUr ?? this.matnUr,
+      explanationAr: explanationAr ?? this.explanationAr,
+      explanationEn: explanationEn ?? this.explanationEn,
+      explanationUr: explanationUr ?? this.explanationUr,
+      benefitsAr: benefitsAr ?? this.benefitsAr,
+      benefitsEn: benefitsEn ?? this.benefitsEn,
+      benefitsUr: benefitsUr ?? this.benefitsUr,
+      gradeAr: gradeAr ?? this.gradeAr,
+      gradeEn: gradeEn ?? this.gradeEn,
+      gradeUr: gradeUr ?? this.gradeUr,
+      takhrijAr: takhrijAr ?? this.takhrijAr,
+      takhrijEn: takhrijEn ?? this.takhrijEn,
+      takhrijUr: takhrijUr ?? this.takhrijUr,
+      link: link ?? this.link,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (hadeethEncId.present) {
+      map['hadeeth_enc_id'] = Variable<int>(hadeethEncId.value);
+    }
+    if (titleAr.present) {
+      map['title_ar'] = Variable<String>(titleAr.value);
+    }
+    if (titleEn.present) {
+      map['title_en'] = Variable<String>(titleEn.value);
+    }
+    if (titleUr.present) {
+      map['title_ur'] = Variable<String>(titleUr.value);
+    }
+    if (matnAr.present) {
+      map['matn_ar'] = Variable<String>(matnAr.value);
+    }
+    if (matnEn.present) {
+      map['matn_en'] = Variable<String>(matnEn.value);
+    }
+    if (matnUr.present) {
+      map['matn_ur'] = Variable<String>(matnUr.value);
+    }
+    if (explanationAr.present) {
+      map['explanation_ar'] = Variable<String>(explanationAr.value);
+    }
+    if (explanationEn.present) {
+      map['explanation_en'] = Variable<String>(explanationEn.value);
+    }
+    if (explanationUr.present) {
+      map['explanation_ur'] = Variable<String>(explanationUr.value);
+    }
+    if (benefitsAr.present) {
+      map['benefits_ar'] = Variable<String>(benefitsAr.value);
+    }
+    if (benefitsEn.present) {
+      map['benefits_en'] = Variable<String>(benefitsEn.value);
+    }
+    if (benefitsUr.present) {
+      map['benefits_ur'] = Variable<String>(benefitsUr.value);
+    }
+    if (gradeAr.present) {
+      map['grade_ar'] = Variable<String>(gradeAr.value);
+    }
+    if (gradeEn.present) {
+      map['grade_en'] = Variable<String>(gradeEn.value);
+    }
+    if (gradeUr.present) {
+      map['grade_ur'] = Variable<String>(gradeUr.value);
+    }
+    if (takhrijAr.present) {
+      map['takhrij_ar'] = Variable<String>(takhrijAr.value);
+    }
+    if (takhrijEn.present) {
+      map['takhrij_en'] = Variable<String>(takhrijEn.value);
+    }
+    if (takhrijUr.present) {
+      map['takhrij_ur'] = Variable<String>(takhrijUr.value);
+    }
+    if (link.present) {
+      map['link'] = Variable<String>(link.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('HadeethEncEntriesCompanion(')
+          ..write('id: $id, ')
+          ..write('hadeethEncId: $hadeethEncId, ')
+          ..write('titleAr: $titleAr, ')
+          ..write('titleEn: $titleEn, ')
+          ..write('titleUr: $titleUr, ')
+          ..write('matnAr: $matnAr, ')
+          ..write('matnEn: $matnEn, ')
+          ..write('matnUr: $matnUr, ')
+          ..write('explanationAr: $explanationAr, ')
+          ..write('explanationEn: $explanationEn, ')
+          ..write('explanationUr: $explanationUr, ')
+          ..write('benefitsAr: $benefitsAr, ')
+          ..write('benefitsEn: $benefitsEn, ')
+          ..write('benefitsUr: $benefitsUr, ')
+          ..write('gradeAr: $gradeAr, ')
+          ..write('gradeEn: $gradeEn, ')
+          ..write('gradeUr: $gradeUr, ')
+          ..write('takhrijAr: $takhrijAr, ')
+          ..write('takhrijEn: $takhrijEn, ')
+          ..write('takhrijUr: $takhrijUr, ')
+          ..write('link: $link')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -7248,6 +8421,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   );
   late final $AppSettingsEntriesTable appSettingsEntries =
       $AppSettingsEntriesTable(this);
+  late final $HadeethEncEntriesTable hadeethEncEntries =
+      $HadeethEncEntriesTable(this);
   late final Index idxLicencesName = Index(
     'idx_licences_name',
     'CREATE INDEX idx_licences_name ON licenses (name)',
@@ -7292,6 +8467,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'idx_bookmarks_type',
     'CREATE INDEX idx_bookmarks_type ON bookmarks (content_type)',
   );
+  late final Index idxHadeethencSourceId = Index(
+    'idx_hadeethenc_source_id',
+    'CREATE INDEX idx_hadeethenc_source_id ON hadeeth_enc_entries (hadeeth_enc_id)',
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -7313,6 +8492,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     personalNotes,
     readingSessions,
     appSettingsEntries,
+    hadeethEncEntries,
     idxLicencesName,
     idxSourcesNameVersion,
     idxSurahsSourceNumber,
@@ -7324,6 +8504,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     idxNarrationsCollectionBook,
     idxHadithTranslationsNarrationLang,
     idxBookmarksType,
+    idxHadeethencSourceId,
   ];
 }
 
@@ -15240,6 +16421,536 @@ typedef $$AppSettingsEntriesTableProcessedTableManager =
       AppSettingsEntry,
       PrefetchHooks Function()
     >;
+typedef $$HadeethEncEntriesTableCreateCompanionBuilder =
+    HadeethEncEntriesCompanion Function({
+      Value<int> id,
+      required int hadeethEncId,
+      required String titleAr,
+      Value<String?> titleEn,
+      Value<String?> titleUr,
+      required String matnAr,
+      Value<String?> matnEn,
+      Value<String?> matnUr,
+      Value<String?> explanationAr,
+      Value<String?> explanationEn,
+      Value<String?> explanationUr,
+      Value<String?> benefitsAr,
+      Value<String?> benefitsEn,
+      Value<String?> benefitsUr,
+      Value<String?> gradeAr,
+      Value<String?> gradeEn,
+      Value<String?> gradeUr,
+      Value<String?> takhrijAr,
+      Value<String?> takhrijEn,
+      Value<String?> takhrijUr,
+      Value<String?> link,
+    });
+typedef $$HadeethEncEntriesTableUpdateCompanionBuilder =
+    HadeethEncEntriesCompanion Function({
+      Value<int> id,
+      Value<int> hadeethEncId,
+      Value<String> titleAr,
+      Value<String?> titleEn,
+      Value<String?> titleUr,
+      Value<String> matnAr,
+      Value<String?> matnEn,
+      Value<String?> matnUr,
+      Value<String?> explanationAr,
+      Value<String?> explanationEn,
+      Value<String?> explanationUr,
+      Value<String?> benefitsAr,
+      Value<String?> benefitsEn,
+      Value<String?> benefitsUr,
+      Value<String?> gradeAr,
+      Value<String?> gradeEn,
+      Value<String?> gradeUr,
+      Value<String?> takhrijAr,
+      Value<String?> takhrijEn,
+      Value<String?> takhrijUr,
+      Value<String?> link,
+    });
+
+class $$HadeethEncEntriesTableFilterComposer
+    extends Composer<_$AppDatabase, $HadeethEncEntriesTable> {
+  $$HadeethEncEntriesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get hadeethEncId => $composableBuilder(
+    column: $table.hadeethEncId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get titleAr => $composableBuilder(
+    column: $table.titleAr,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get titleEn => $composableBuilder(
+    column: $table.titleEn,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get titleUr => $composableBuilder(
+    column: $table.titleUr,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get matnAr => $composableBuilder(
+    column: $table.matnAr,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get matnEn => $composableBuilder(
+    column: $table.matnEn,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get matnUr => $composableBuilder(
+    column: $table.matnUr,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get explanationAr => $composableBuilder(
+    column: $table.explanationAr,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get explanationEn => $composableBuilder(
+    column: $table.explanationEn,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get explanationUr => $composableBuilder(
+    column: $table.explanationUr,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get benefitsAr => $composableBuilder(
+    column: $table.benefitsAr,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get benefitsEn => $composableBuilder(
+    column: $table.benefitsEn,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get benefitsUr => $composableBuilder(
+    column: $table.benefitsUr,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get gradeAr => $composableBuilder(
+    column: $table.gradeAr,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get gradeEn => $composableBuilder(
+    column: $table.gradeEn,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get gradeUr => $composableBuilder(
+    column: $table.gradeUr,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get takhrijAr => $composableBuilder(
+    column: $table.takhrijAr,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get takhrijEn => $composableBuilder(
+    column: $table.takhrijEn,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get takhrijUr => $composableBuilder(
+    column: $table.takhrijUr,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get link => $composableBuilder(
+    column: $table.link,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$HadeethEncEntriesTableOrderingComposer
+    extends Composer<_$AppDatabase, $HadeethEncEntriesTable> {
+  $$HadeethEncEntriesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get hadeethEncId => $composableBuilder(
+    column: $table.hadeethEncId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get titleAr => $composableBuilder(
+    column: $table.titleAr,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get titleEn => $composableBuilder(
+    column: $table.titleEn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get titleUr => $composableBuilder(
+    column: $table.titleUr,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get matnAr => $composableBuilder(
+    column: $table.matnAr,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get matnEn => $composableBuilder(
+    column: $table.matnEn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get matnUr => $composableBuilder(
+    column: $table.matnUr,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get explanationAr => $composableBuilder(
+    column: $table.explanationAr,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get explanationEn => $composableBuilder(
+    column: $table.explanationEn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get explanationUr => $composableBuilder(
+    column: $table.explanationUr,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get benefitsAr => $composableBuilder(
+    column: $table.benefitsAr,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get benefitsEn => $composableBuilder(
+    column: $table.benefitsEn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get benefitsUr => $composableBuilder(
+    column: $table.benefitsUr,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get gradeAr => $composableBuilder(
+    column: $table.gradeAr,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get gradeEn => $composableBuilder(
+    column: $table.gradeEn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get gradeUr => $composableBuilder(
+    column: $table.gradeUr,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get takhrijAr => $composableBuilder(
+    column: $table.takhrijAr,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get takhrijEn => $composableBuilder(
+    column: $table.takhrijEn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get takhrijUr => $composableBuilder(
+    column: $table.takhrijUr,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get link => $composableBuilder(
+    column: $table.link,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$HadeethEncEntriesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $HadeethEncEntriesTable> {
+  $$HadeethEncEntriesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get hadeethEncId => $composableBuilder(
+    column: $table.hadeethEncId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get titleAr =>
+      $composableBuilder(column: $table.titleAr, builder: (column) => column);
+
+  GeneratedColumn<String> get titleEn =>
+      $composableBuilder(column: $table.titleEn, builder: (column) => column);
+
+  GeneratedColumn<String> get titleUr =>
+      $composableBuilder(column: $table.titleUr, builder: (column) => column);
+
+  GeneratedColumn<String> get matnAr =>
+      $composableBuilder(column: $table.matnAr, builder: (column) => column);
+
+  GeneratedColumn<String> get matnEn =>
+      $composableBuilder(column: $table.matnEn, builder: (column) => column);
+
+  GeneratedColumn<String> get matnUr =>
+      $composableBuilder(column: $table.matnUr, builder: (column) => column);
+
+  GeneratedColumn<String> get explanationAr => $composableBuilder(
+    column: $table.explanationAr,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get explanationEn => $composableBuilder(
+    column: $table.explanationEn,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get explanationUr => $composableBuilder(
+    column: $table.explanationUr,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get benefitsAr => $composableBuilder(
+    column: $table.benefitsAr,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get benefitsEn => $composableBuilder(
+    column: $table.benefitsEn,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get benefitsUr => $composableBuilder(
+    column: $table.benefitsUr,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get gradeAr =>
+      $composableBuilder(column: $table.gradeAr, builder: (column) => column);
+
+  GeneratedColumn<String> get gradeEn =>
+      $composableBuilder(column: $table.gradeEn, builder: (column) => column);
+
+  GeneratedColumn<String> get gradeUr =>
+      $composableBuilder(column: $table.gradeUr, builder: (column) => column);
+
+  GeneratedColumn<String> get takhrijAr =>
+      $composableBuilder(column: $table.takhrijAr, builder: (column) => column);
+
+  GeneratedColumn<String> get takhrijEn =>
+      $composableBuilder(column: $table.takhrijEn, builder: (column) => column);
+
+  GeneratedColumn<String> get takhrijUr =>
+      $composableBuilder(column: $table.takhrijUr, builder: (column) => column);
+
+  GeneratedColumn<String> get link =>
+      $composableBuilder(column: $table.link, builder: (column) => column);
+}
+
+class $$HadeethEncEntriesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $HadeethEncEntriesTable,
+          HadeethEncEntry,
+          $$HadeethEncEntriesTableFilterComposer,
+          $$HadeethEncEntriesTableOrderingComposer,
+          $$HadeethEncEntriesTableAnnotationComposer,
+          $$HadeethEncEntriesTableCreateCompanionBuilder,
+          $$HadeethEncEntriesTableUpdateCompanionBuilder,
+          (
+            HadeethEncEntry,
+            BaseReferences<
+              _$AppDatabase,
+              $HadeethEncEntriesTable,
+              HadeethEncEntry
+            >,
+          ),
+          HadeethEncEntry,
+          PrefetchHooks Function()
+        > {
+  $$HadeethEncEntriesTableTableManager(
+    _$AppDatabase db,
+    $HadeethEncEntriesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$HadeethEncEntriesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$HadeethEncEntriesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$HadeethEncEntriesTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> hadeethEncId = const Value.absent(),
+                Value<String> titleAr = const Value.absent(),
+                Value<String?> titleEn = const Value.absent(),
+                Value<String?> titleUr = const Value.absent(),
+                Value<String> matnAr = const Value.absent(),
+                Value<String?> matnEn = const Value.absent(),
+                Value<String?> matnUr = const Value.absent(),
+                Value<String?> explanationAr = const Value.absent(),
+                Value<String?> explanationEn = const Value.absent(),
+                Value<String?> explanationUr = const Value.absent(),
+                Value<String?> benefitsAr = const Value.absent(),
+                Value<String?> benefitsEn = const Value.absent(),
+                Value<String?> benefitsUr = const Value.absent(),
+                Value<String?> gradeAr = const Value.absent(),
+                Value<String?> gradeEn = const Value.absent(),
+                Value<String?> gradeUr = const Value.absent(),
+                Value<String?> takhrijAr = const Value.absent(),
+                Value<String?> takhrijEn = const Value.absent(),
+                Value<String?> takhrijUr = const Value.absent(),
+                Value<String?> link = const Value.absent(),
+              }) => HadeethEncEntriesCompanion(
+                id: id,
+                hadeethEncId: hadeethEncId,
+                titleAr: titleAr,
+                titleEn: titleEn,
+                titleUr: titleUr,
+                matnAr: matnAr,
+                matnEn: matnEn,
+                matnUr: matnUr,
+                explanationAr: explanationAr,
+                explanationEn: explanationEn,
+                explanationUr: explanationUr,
+                benefitsAr: benefitsAr,
+                benefitsEn: benefitsEn,
+                benefitsUr: benefitsUr,
+                gradeAr: gradeAr,
+                gradeEn: gradeEn,
+                gradeUr: gradeUr,
+                takhrijAr: takhrijAr,
+                takhrijEn: takhrijEn,
+                takhrijUr: takhrijUr,
+                link: link,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int hadeethEncId,
+                required String titleAr,
+                Value<String?> titleEn = const Value.absent(),
+                Value<String?> titleUr = const Value.absent(),
+                required String matnAr,
+                Value<String?> matnEn = const Value.absent(),
+                Value<String?> matnUr = const Value.absent(),
+                Value<String?> explanationAr = const Value.absent(),
+                Value<String?> explanationEn = const Value.absent(),
+                Value<String?> explanationUr = const Value.absent(),
+                Value<String?> benefitsAr = const Value.absent(),
+                Value<String?> benefitsEn = const Value.absent(),
+                Value<String?> benefitsUr = const Value.absent(),
+                Value<String?> gradeAr = const Value.absent(),
+                Value<String?> gradeEn = const Value.absent(),
+                Value<String?> gradeUr = const Value.absent(),
+                Value<String?> takhrijAr = const Value.absent(),
+                Value<String?> takhrijEn = const Value.absent(),
+                Value<String?> takhrijUr = const Value.absent(),
+                Value<String?> link = const Value.absent(),
+              }) => HadeethEncEntriesCompanion.insert(
+                id: id,
+                hadeethEncId: hadeethEncId,
+                titleAr: titleAr,
+                titleEn: titleEn,
+                titleUr: titleUr,
+                matnAr: matnAr,
+                matnEn: matnEn,
+                matnUr: matnUr,
+                explanationAr: explanationAr,
+                explanationEn: explanationEn,
+                explanationUr: explanationUr,
+                benefitsAr: benefitsAr,
+                benefitsEn: benefitsEn,
+                benefitsUr: benefitsUr,
+                gradeAr: gradeAr,
+                gradeEn: gradeEn,
+                gradeUr: gradeUr,
+                takhrijAr: takhrijAr,
+                takhrijEn: takhrijEn,
+                takhrijUr: takhrijUr,
+                link: link,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$HadeethEncEntriesTable, HadeethEncEntry>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $HadeethEncEntriesTable,
+                    HadeethEncEntry
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$HadeethEncEntriesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $HadeethEncEntriesTable,
+      HadeethEncEntry,
+      $$HadeethEncEntriesTableFilterComposer,
+      $$HadeethEncEntriesTableOrderingComposer,
+      $$HadeethEncEntriesTableAnnotationComposer,
+      $$HadeethEncEntriesTableCreateCompanionBuilder,
+      $$HadeethEncEntriesTableUpdateCompanionBuilder,
+      (
+        HadeethEncEntry,
+        BaseReferences<_$AppDatabase, $HadeethEncEntriesTable, HadeethEncEntry>,
+      ),
+      HadeethEncEntry,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -15276,4 +16987,6 @@ class $AppDatabaseManager {
       $$ReadingSessionsTableTableManager(_db, _db.readingSessions);
   $$AppSettingsEntriesTableTableManager get appSettingsEntries =>
       $$AppSettingsEntriesTableTableManager(_db, _db.appSettingsEntries);
+  $$HadeethEncEntriesTableTableManager get hadeethEncEntries =>
+      $$HadeethEncEntriesTableTableManager(_db, _db.hadeethEncEntries);
 }

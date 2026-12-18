@@ -12,9 +12,10 @@ class SearchHit {
     this.ayahNumber,
     this.narrationId,
     this.ayahId,
+    this.hadeethEncId,
   });
 
-  /// 'ayah' | 'hadith'
+  /// 'ayah' | 'hadith' | 'selected' (HadeethEnc selected narration)
   final String kind;
   final String reference;
   final String? arabicText;
@@ -24,4 +25,5 @@ class SearchHit {
   final int? ayahNumber;
   final int? narrationId;
   final int? ayahId;
+  final int? hadeethEncId;
 }

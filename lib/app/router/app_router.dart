@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/widgets/app_shell.dart';
 import '../../features/bookmarks/presentation/saved_page.dart';
+import '../../features/hadith/presentation/hadeethenc_detail_page.dart';
+import '../../features/hadith/presentation/hadeethenc_list_page.dart';
 import '../../features/hadith/presentation/hadith_collection_page.dart';
 import '../../features/hadith/presentation/hadith_narration_page.dart';
 import '../../features/hadith/presentation/hadith_page.dart';
@@ -75,6 +77,17 @@ final routerProvider = Provider<GoRouter>((ref) {
                     path: 'collection/:id',
                     builder: (context, state) => HadithCollectionPage(
                       collectionId:
+                          int.tryParse(state.pathParameters['id']!) ?? 0,
+                    ),
+                  ),
+                  GoRoute(
+                    path: 'selected',
+                    builder: (context, state) => const HadeethEncListPage(),
+                  ),
+                  GoRoute(
+                    path: 'selected/:id',
+                    builder: (context, state) => HadeethEncDetailPage(
+                      hadeethEncId:
                           int.tryParse(state.pathParameters['id']!) ?? 0,
                     ),
                   ),

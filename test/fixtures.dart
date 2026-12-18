@@ -5,6 +5,7 @@
 // text, and none of it may ever be shipped as content (AGENTS.md rule 4).
 
 import 'package:quran_sunnah_companion/core/content/dataset_models.dart';
+import 'package:quran_sunnah_companion/features/hadith/domain/hadeethenc_entry.dart';
 
 DatasetManifest fixtureManifest({
   String status = 'verified',
@@ -188,3 +189,22 @@ HadithDatasetFile validHadithFixture() {
     ],
   );
 }
+
+/// Synthetic HadeethEnc-shaped entries for widget tests (not scripture).
+List<HadeethEncEntry> fixtureHadeethEncEntries() => const [
+  HadeethEncEntry(
+    hadeethEncId: 101,
+    titleAr: 'FixtureTitleAlphaArabic',
+    titleEn: 'Fixture title alpha',
+    matnAr: 'fixture arabic narration alpha',
+    matnEn: 'fixture english narration alpha',
+    gradeEn: '[Authentic]',
+    takhrijEn: '[Agreed upon]',
+  ),
+  HadeethEncEntry(
+    hadeethEncId: 102,
+    titleAr: 'FixtureTitleBetaArabic',
+    matnAr: 'fixture arabic narration beta',
+    matnEn: 'fixture english narration beta',
+  ),
+];

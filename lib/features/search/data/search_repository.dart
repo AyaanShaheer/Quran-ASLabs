@@ -62,6 +62,14 @@ class SearchRepository {
         ''');
       await _db.customStatement('''
         INSERT INTO $_ftsTable(kind, reference, body)
+        SELECT 'selected',
+               CAST(e.hadeeth_enc_id AS TEXT),
+               e.matn_ar || char(10) || COALESCE(e.matn_en, '') || char(10) ||
+                 COALESCE(e.matn_ur, '') || char(10) || e.title_ar
+        FROM hadeeth_enc_entries e
+        ''');
+      await _db.customStatement('''
+        INSERT INTO $_ftsTable(kind, reference, body)
         SELECT 'hadith',
                n.reference_number,
                COALESCE(n.arabic_text, '') || char(10) ||
@@ -101,6 +109,7 @@ class SearchRepository {
   Future<List<SearchHit>> _searchFts(
     String query, {
     String? kind,
+    String? languageCode,
     required int limit,
   }) async {
     // Quote each term: exact-phrase/AND semantics, no FTS syntax injection.
@@ -129,6 +138,7 @@ class SearchRepository {
       final hit = await _resolveHit(
         row.read<String>('kind'),
         row.read<String>('reference'),
+        languageCode: languageCode,
       );
       if (hit != null) hits.add(hit);
     }
@@ -223,7 +233,33 @@ class SearchRepository {
   }
 
   /// Loads display fields from source tables for an FTS index row.
-  Future<SearchHit?> _resolveHit(String kind, String reference) async {
+  Future<SearchHit?> _resolveHit(
+    String kind,
+    String reference, {
+    String? languageCode,
+  }) async {
+    if (kind == 'selected') {
+      final rows = await _db
+          .customSelect(
+            '''
+        SELECT * FROM hadeeth_enc_entries WHERE hadeeth_enc_id = ? LIMIT 1
+        ''',
+            variables: [Variable.withInt(int.tryParse(reference) ?? -1)],
+          )
+          .get();
+      if (rows.isEmpty) return null;
+      final row = rows.first;
+      return SearchHit(
+        kind: 'selected',
+        reference: 'HadeethEnc $reference',
+        arabicText: row.read<String>('matn_ar'),
+        translationText: languageCode == 'ur'
+            ? row.readNullable<String>('matn_ur')
+            : row.readNullable<String>('matn_en'),
+        languageCode: languageCode,
+        hadeethEncId: row.read<int>('hadeeth_enc_id'),
+      );
+    }
     if (kind == 'ayah') {
       final parts = reference.split(':');
       if (parts.length != 2) return null;

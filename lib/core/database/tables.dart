@@ -260,6 +260,41 @@ class ReadingSessions extends Table {
   DateTimeColumn get endedAt => dateTime().nullable()();
 }
 
+/// Selected narrations from HadeethEnc (verbatim republication under their
+/// Terms and Policies — see docs/CONTENT_LICENSES.md). All text fields are
+/// stored exactly as published; nothing is edited or machine-translated.
+@TableIndex(name: 'idx_hadeethenc_source_id', columns: {#hadeethEncId})
+class HadeethEncEntries extends Table {
+  IntColumn get id => integer().autoIncrement()();
+
+  /// The source's own numeric id (from its browse URL).
+  IntColumn get hadeethEncId => integer()();
+  TextColumn get titleAr => text().withLength(min: 1)();
+  TextColumn get titleEn => text().nullable()();
+  TextColumn get titleUr => text().nullable()();
+  TextColumn get matnAr => text().withLength(min: 1)();
+  TextColumn get matnEn => text().nullable()();
+  TextColumn get matnUr => text().nullable()();
+  TextColumn get explanationAr => text().nullable()();
+  TextColumn get explanationEn => text().nullable()();
+  TextColumn get explanationUr => text().nullable()();
+  TextColumn get benefitsAr => text().nullable()();
+  TextColumn get benefitsEn => text().nullable()();
+  TextColumn get benefitsUr => text().nullable()();
+  TextColumn get gradeAr => text().nullable()();
+  TextColumn get gradeEn => text().nullable()();
+  TextColumn get gradeUr => text().nullable()();
+  TextColumn get takhrijAr => text().nullable()();
+  TextColumn get takhrijEn => text().nullable()();
+  TextColumn get takhrijUr => text().nullable()();
+  TextColumn get link => text().nullable()();
+
+  @override
+  List<Set<Column<Object>>> get uniqueKeys => [
+    {hadeethEncId},
+  ];
+}
+
 /// Key/value store for DB-side settings (versioned keys). The UI-settings
 /// SharedPreferences store from Milestone 1 remains the settings UI source;
 /// this table exists for future dataset/engine settings.

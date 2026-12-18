@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/localization/app_localizations.dart';
+import '../../../app/theme/app_tokens.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../reading_progress/presentation/reading_progress_providers.dart';
 import 'bookmark_providers.dart';
@@ -109,7 +110,7 @@ class _HadithBookmarksTab extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final async = ref.watch(hadithBookmarksProvider);
-    return async.when(
+    final body = async.when(
       loading: () => const Center(child: CircularProgressIndicator()),
       error: (e, _) => EmptyState(
         icon: Icons.error_outline,
@@ -156,6 +157,65 @@ class _HadithBookmarksTab extends ConsumerWidget {
           },
         );
       },
+    );
+    return Column(
+      children: [
+        Expanded(child: body),
+        const _HadeethEncBookmarksSection(),
+      ],
+    );
+  }
+}
+
+class _HadeethEncBookmarksSection extends ConsumerWidget {
+  const _HadeethEncBookmarksSection();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final entries = ref.watch(hadeethEncBookmarksProvider).value ?? const [];
+    if (entries.isEmpty) return const SizedBox.shrink();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.lg,
+            AppSpacing.md,
+            AppSpacing.lg,
+            AppSpacing.sm,
+          ),
+          child: Text(
+            'Selected Hadiths (HadeethEnc)',
+            style: Theme.of(context).textTheme.titleSmall
+                ?.copyWith(fontWeight: FontWeight.w700),
+          ),
+        ),
+        for (final entry in entries)
+          ListTile(
+            leading: const Icon(Icons.favorite),
+            title: Text(
+              entry.titleAr,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+            subtitle: Directionality(
+              textDirection: TextDirection.rtl,
+              child: Text(
+                entry.arabicText,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+            trailing: IconButton(
+              icon: const Icon(Icons.delete_outline),
+              tooltip: 'Remove',
+              onPressed: () => ref
+                  .read(bookmarkRepositoryProvider)
+                  .removeBookmark(entry.bookmarkId),
+            ),
+            onTap: () => context.push('/hadith/selected/${entry.hadeethEncId}'),
+          ),
+      ],
     );
   }
 }

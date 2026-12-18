@@ -1,0 +1,21 @@
+#---------------------------
+# Translated Prophetic Hadiths (selected narrations dataset)
+# Source: https://hadeethenc.com/en
+# English version: v1.25.0 (last update 2026-05-10 17:43:35 (v1.25.0))
+# Urdu version: v1.36.0 (last update 2026-05-25 14:39:55 (v1.36.0))
+# PLEASE DON'T REMOVE THIS IMPORTANT INFORMATION!
+#---------------------------
+
+Terms and Policies (HadeethEnc.com):
+Contents of the translations can be downloaded and republished under:
+1. No modification, addition, or deletion of the content.
+2. Clearly refer to the publisher and source (HadeethEnc.com).
+3. Mention the version number when republishing the translation.
+4. Keep the translation version information inside the document.
+5. Notify the source (HadeethEnc.com) of any note on the translation.
+6. Update translations according to the latest version issued by the source.
+7. Do not include inappropriate advertisements when displaying the content.
+
+This dataset stores the published texts verbatim (outer whitespace trim
+only), credits HadeethEnc.com on every rendering screen, and keeps the
+version information above inside this document, per the terms.

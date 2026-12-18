@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 
-import '../database/app_database.dart';
+import '../database/app_database.dart' hide HadeethEncEntry;
+import '../../features/hadith/domain/hadeethenc_entry.dart';
 import 'content_verifier.dart';
 import 'dataset_models.dart';
 
@@ -243,6 +244,67 @@ class DatasetImporter {
           'narrations': data.narrations.length,
           'translations': data.translations.length,
           'gradings': data.gradings.length,
+        },
+      );
+    });
+  }
+
+  /// Imports HadeethEnc selected narrations (verbatim republication under
+  /// the HadeethEnc Terms and Policies — see manifest licence fields).
+  Future<ImportResult> importHadeethEnc(
+    DatasetManifest manifest,
+    List<HadeethEncEntry> entries, {
+    String? actualChecksumSha256,
+  }) async {
+    _requireVerified(manifest);
+    if (actualChecksumSha256 != null &&
+        manifest.sourceChecksumSha256.isNotEmpty &&
+        actualChecksumSha256 != manifest.sourceChecksumSha256) {
+      throw DatasetImportException(
+        'HadeethEnc dataset checksum mismatch: manifest '
+        '${manifest.sourceChecksumSha256} vs actual $actualChecksumSha256.',
+      );
+    }
+    if (entries.any((e) => e.matnAr.trim().isEmpty)) {
+      throw DatasetImportException(
+        'HadeethEnc dataset contains an entry with empty Arabic text.',
+      );
+    }
+    return _db.transaction(() async {
+      final sourceId = await _insertSource(manifest);
+      await _resolveLicense(manifest);
+      await _db.batch((batch) {
+        batch.insertAll(_db.hadeethEncEntries, [
+          for (final e in entries)
+            HadeethEncEntriesCompanion.insert(
+              hadeethEncId: e.hadeethEncId,
+              titleAr: e.titleAr,
+              matnAr: e.matnAr,
+              titleEn: Value(e.titleEn),
+              titleUr: Value(e.titleUr),
+              matnEn: Value(e.matnEn),
+              matnUr: Value(e.matnUr),
+              explanationAr: Value(e.explanationAr),
+              explanationEn: Value(e.explanationEn),
+              explanationUr: Value(e.explanationUr),
+              benefitsAr: Value(e.benefitsAr),
+              benefitsEn: Value(e.benefitsEn),
+              benefitsUr: Value(e.benefitsUr),
+              gradeAr: Value(e.gradeAr),
+              gradeEn: Value(e.gradeEn),
+              gradeUr: Value(e.gradeUr),
+              takhrijAr: Value(e.takhrijAr),
+              takhrijEn: Value(e.takhrijEn),
+              takhrijUr: Value(e.takhrijUr),
+              link: Value(e.link),
+            ),
+        ]);
+      });
+      return ImportResult(
+        sourceId: sourceId,
+        recordCounts: {
+          'entries': entries.length,
+          'entries_with_ur': entries.where((e) => e.matnUr != null).length,
         },
       );
     });

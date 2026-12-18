@@ -77,6 +77,25 @@ class HadithPage extends ConsumerWidget {
                 const SizedBox(height: AppSpacing.md),
               ],
               const SizedBox(height: AppSpacing.sm),
+              SectionCard(
+                child: ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: Icon(
+                    Icons.favorite_border,
+                    color: theme.colorScheme.secondary,
+                  ),
+                  title: Text(
+                    l10n.selectedHadithsTitle,
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  subtitle: const Text('HadeethEnc.com · EN/UR'),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.push('/hadith/selected'),
+                ),
+              ),
+              const SizedBox(height: AppSpacing.md),
               Text(
                 l10n.hadithTranslationPendingNotice,
                 style: theme.textTheme.bodySmall?.copyWith(
